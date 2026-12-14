@@ -131,46 +131,89 @@ export type WithdrawalFromManagedAccountStructOutput = [
 export declare namespace ProfitShareVaultProvider_v1 {
   export type VaultBalanceForWalletStruct = {
     costBasis: BigNumberish;
+    initialDepositTimestampInS: BigNumberish;
+    maximumWithdrawalSharesAllowedInLimitWindow: BigNumberish;
+    pendingDepositQuantity: BigNumberish;
     sharesLockedForWithdrawal: BigNumberish;
     totalShares: BigNumberish;
+    withdrawalLimitWindowStartTimestampInS: BigNumberish;
+    withdrawalSharesUsedInLimitWindow: BigNumberish;
   };
 
   export type VaultBalanceForWalletStructOutput = [
     costBasis: bigint,
+    initialDepositTimestampInS: bigint,
+    maximumWithdrawalSharesAllowedInLimitWindow: bigint,
+    pendingDepositQuantity: bigint,
     sharesLockedForWithdrawal: bigint,
     totalShares: bigint,
+    withdrawalLimitWindowStartTimestampInS: bigint,
+    withdrawalSharesUsedInLimitWindow: bigint,
   ] & {
     costBasis: bigint;
+    initialDepositTimestampInS: bigint;
+    maximumWithdrawalSharesAllowedInLimitWindow: bigint;
+    pendingDepositQuantity: bigint;
     sharesLockedForWithdrawal: bigint;
     totalShares: bigint;
+    withdrawalLimitWindowStartTimestampInS: bigint;
+    withdrawalSharesUsedInLimitWindow: bigint;
+  };
+
+  export type VaultBalanceForWalletSummaryStruct = {
+    costBasis: BigNumberish;
+    initialDepositTimestampInS: BigNumberish;
+    pendingDepositQuantity: BigNumberish;
+    sharesAvailableToWithdraw: BigNumberish;
+    sharesLockedForWithdrawal: BigNumberish;
+    totalShares: BigNumberish;
+    withdrawalLimitWindowEndTimestampInS: BigNumberish;
+  };
+
+  export type VaultBalanceForWalletSummaryStructOutput = [
+    costBasis: bigint,
+    initialDepositTimestampInS: bigint,
+    pendingDepositQuantity: bigint,
+    sharesAvailableToWithdraw: bigint,
+    sharesLockedForWithdrawal: bigint,
+    totalShares: bigint,
+    withdrawalLimitWindowEndTimestampInS: bigint,
+  ] & {
+    costBasis: bigint;
+    initialDepositTimestampInS: bigint;
+    pendingDepositQuantity: bigint;
+    sharesAvailableToWithdraw: bigint;
+    sharesLockedForWithdrawal: bigint;
+    totalShares: bigint;
+    withdrawalLimitWindowEndTimestampInS: bigint;
   };
 
   export type VaultConfigurationFieldsStruct = {
     managerWallet: AddressLike;
     carryFeeMultiplier: BigNumberish;
-    depositFeeMultiplier: BigNumberish;
     managementFeeMultiplier: BigNumberish;
-    managementFeePeriodInS: BigNumberish;
     maximumNetDeposits: BigNumberish;
-    minimumUnappliedWithdrawalAgeInSToInitiateExit: BigNumberish;
+    minimumUnappliedDepositOrWithdrawalAgeInSToInitiateExit: BigNumberish;
+    withdrawalLimitPercentForDepositors: BigNumberish;
+    withdrawalLimitPercentForVault: BigNumberish;
   };
 
   export type VaultConfigurationFieldsStructOutput = [
     managerWallet: string,
     carryFeeMultiplier: bigint,
-    depositFeeMultiplier: bigint,
     managementFeeMultiplier: bigint,
-    managementFeePeriodInS: bigint,
     maximumNetDeposits: bigint,
-    minimumUnappliedWithdrawalAgeInSToInitiateExit: bigint,
+    minimumUnappliedDepositOrWithdrawalAgeInSToInitiateExit: bigint,
+    withdrawalLimitPercentForDepositors: bigint,
+    withdrawalLimitPercentForVault: bigint,
   ] & {
     managerWallet: string;
     carryFeeMultiplier: bigint;
-    depositFeeMultiplier: bigint;
     managementFeeMultiplier: bigint;
-    managementFeePeriodInS: bigint;
     maximumNetDeposits: bigint;
-    minimumUnappliedWithdrawalAgeInSToInitiateExit: bigint;
+    minimumUnappliedDepositOrWithdrawalAgeInSToInitiateExit: bigint;
+    withdrawalLimitPercentForDepositors: bigint;
+    withdrawalLimitPercentForVault: bigint;
   };
 
   export type VaultSummaryStruct = {
@@ -178,7 +221,13 @@ export declare namespace ProfitShareVaultProvider_v1 {
     isExited: boolean;
     isLiquidated: boolean;
     configurationFields: ProfitShareVaultProvider_v1.VaultConfigurationFieldsStruct;
-    netDeposits: BigNumberish;
+    exchangeCarryFeeMultiplier: BigNumberish;
+    exitedAccountValue: BigNumberish;
+    exitedAtTimestampInS: BigNumberish;
+    exitedPendingDepositQuantity: BigNumberish;
+    exitedTotalShares: BigNumberish;
+    depositorNetDeposits: BigNumberish;
+    depositorPendingDepositQuantity: BigNumberish;
     numDepositorWallets: BigNumberish;
     sharePrice: BigNumberish;
     totalShares: BigNumberish;
@@ -189,7 +238,13 @@ export declare namespace ProfitShareVaultProvider_v1 {
     isExited: boolean,
     isLiquidated: boolean,
     configurationFields: ProfitShareVaultProvider_v1.VaultConfigurationFieldsStructOutput,
-    netDeposits: bigint,
+    exchangeCarryFeeMultiplier: bigint,
+    exitedAccountValue: bigint,
+    exitedAtTimestampInS: bigint,
+    exitedPendingDepositQuantity: bigint,
+    exitedTotalShares: bigint,
+    depositorNetDeposits: bigint,
+    depositorPendingDepositQuantity: bigint,
     numDepositorWallets: bigint,
     sharePrice: bigint,
     totalShares: bigint,
@@ -198,7 +253,13 @@ export declare namespace ProfitShareVaultProvider_v1 {
     isExited: boolean;
     isLiquidated: boolean;
     configurationFields: ProfitShareVaultProvider_v1.VaultConfigurationFieldsStructOutput;
-    netDeposits: bigint;
+    exchangeCarryFeeMultiplier: bigint;
+    exitedAccountValue: bigint;
+    exitedAtTimestampInS: bigint;
+    exitedPendingDepositQuantity: bigint;
+    exitedTotalShares: bigint;
+    depositorNetDeposits: bigint;
+    depositorPendingDepositQuantity: bigint;
     numDepositorWallets: bigint;
     sharePrice: bigint;
     totalShares: bigint;
@@ -214,6 +275,7 @@ export declare namespace VaultDepositQueue {
     managerWallet: AddressLike;
     managedAccount: AddressLike;
     payload: BytesLike;
+    addedToQueueAtTimestampInS: BigNumberish;
   };
 
   export type ItemStructOutput = [
@@ -224,6 +286,7 @@ export declare namespace VaultDepositQueue {
     managerWallet: string,
     managedAccount: string,
     payload: string,
+    addedToQueueAtTimestampInS: bigint,
   ] & {
     index: bigint;
     quantity: bigint;
@@ -232,51 +295,46 @@ export declare namespace VaultDepositQueue {
     managerWallet: string;
     managedAccount: string;
     payload: string;
+    addedToQueueAtTimestampInS: bigint;
   };
 }
 
 export interface ProfitShareVaultProvider_v1Interface extends Interface {
   getFunction(
     nameOrSignature:
-      | 'INITIAL_SHARE_PRICE'
-      | 'MAX_CARRY_FEE_MULTIPLIER'
-      | 'MAX_DEPOSIT_FEE_MULTIPLIER'
-      | 'MAX_MANAGEMENT_FEE_MULTIPLIER'
-      | 'MAX_MANAGEMENT_FEE_PERIOD_IN_S'
-      | 'MAX_MAXIMUM_NET_DEPOSITS'
-      | 'MAX_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT'
-      | 'MAX_MINIMUM_WITHDRAWAL_QUANTITY'
-      | 'MIN_MANAGEMENT_FEE_PERIOD_IN_S'
-      | 'MIN_MAXIMUM_NET_DEPOSITS'
-      | 'MIN_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT'
-      | 'MIN_MINIMUM_WITHDRAWAL_QUANTITY'
-      | 'WORD_SIZE_IN_BYTES'
+      | 'MAX_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S'
+      | 'MAX_MAXIMUM_VAULT_CONFIGURATIONS'
+      | 'MIN_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S'
+      | 'MIN_MAXIMUM_VAULT_CONFIGURATIONS'
       | 'addManagedAccount'
       | 'adminWallet'
       | 'applyPendingDeposit'
       | 'applyPendingWithdrawal'
       | 'cancelManagedAccountUpgrade'
       | 'cancelPendingWithdrawal'
+      | 'cancelPendingWithdrawalForExitedDepositorWallet'
+      | 'custodian'
       | 'deposit'
+      | 'domainSeparatorV4'
+      | 'eip712Domain'
       | 'emitEventsForFrontOfDepositAndWithdrawalQueues'
-      | 'exchange'
       | 'exitWallet'
       | 'finalizeManagedAccountUpgrade'
       | 'initiateManagedAccountUpgrade'
-      | 'intervalTick'
       | 'isAddManagedAccountEnabled'
       | 'isApplyDepositEnabled'
       | 'isDepositEnabled'
       | 'liquidateManagerWallet'
       | 'loadSharePrice'
       | 'loadVaultBalanceForWallet'
+      | 'loadVaultBalanceForWalletSummary'
       | 'loadVaultDepositQueueItem'
       | 'loadVaultDepositQueueLength'
       | 'loadVaultSummary'
       | 'loadVaultWithdrawQueueItem'
       | 'loadVaultWithdrawQueueLength'
       | 'managedAccountUpgradeBlockTimestampDelayInS'
-      | 'minimumWithdrawalQuantity'
+      | 'maximumVaultConfigurations'
       | 'ownerWallet'
       | 'removeAdmin'
       | 'removeOwner'
@@ -286,8 +344,9 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
       | 'setAdmin'
       | 'setDepositEnabled'
       | 'setDepositEnabledAdmin'
+      | 'setExchangeCarryFeeMultiplier'
       | 'setManagedAccountUpgradeBlockTimestampDelay'
-      | 'setMinimumWithdrawalQuantity'
+      | 'setMaximumVaultConfigurations'
       | 'setOwner'
       | 'setWithdrawalDispatcher'
       | 'skim'
@@ -295,83 +354,54 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
       | 'withdrawByQuantity'
       | 'withdrawByShares'
       | 'withdrawExit'
-      | 'withdrawalDispatcherWallet',
+      | 'withdrawalDispatcherWallet'
+      | 'withdrawalLimitWindowSizeInS',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
       | 'AddManagedAccountsDisabledAdmin'
       | 'AddManagedAccountsEnabledAdmin'
+      | 'CarryFeeDepositFailed'
       | 'DepositToManagedAccountReadyToApply'
       | 'DepositsDisabled'
       | 'DepositsDisabledAdmin'
       | 'DepositsEnabled'
       | 'DepositsEnabledAdmin'
+      | 'EIP712DomainChanged'
+      | 'ExchangeCarryFeeDepositFailed'
+      | 'ExchangeCarryFeeMultiplierChanged'
       | 'LiquidatedVaultPendingDepositRefundFailed'
       | 'ManagedAccountAdded'
       | 'ManagedAccountUpgradeBlockTimestampDelayChanged'
       | 'ManagedAccountUpgradeCanceled'
       | 'ManagedAccountUpgradeFinalized'
       | 'ManagedAccountUpgradeInitiated'
-      | 'MinimumWithdrawalQuantityChanged'
-      | 'VaultLiquidated'
+      | 'ManagerWalletLiquidated'
+      | 'MaximumVaultConfigurationsChanged'
+      | 'QuoteAssetTransferFailed'
       | 'VaultSharesBurned'
       | 'VaultSharesMinted'
       | 'WithdrawalDispatcherChanged'
       | 'WithdrawalFromManagedAccountCanceled'
+      | 'WithdrawalFromManagedAccountForExitedDepositorWalletCanceled'
       | 'WithdrawalFromManagedAccountReadyToApply',
   ): EventFragment;
 
   encodeFunctionData(
-    functionFragment: 'INITIAL_SHARE_PRICE',
+    functionFragment: 'MAX_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
     values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: 'MAX_CARRY_FEE_MULTIPLIER',
+    functionFragment: 'MAX_MAXIMUM_VAULT_CONFIGURATIONS',
     values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: 'MAX_DEPOSIT_FEE_MULTIPLIER',
+    functionFragment: 'MIN_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
     values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: 'MAX_MANAGEMENT_FEE_MULTIPLIER',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MAX_MANAGEMENT_FEE_PERIOD_IN_S',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MAX_MAXIMUM_NET_DEPOSITS',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MAX_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MAX_MINIMUM_WITHDRAWAL_QUANTITY',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MIN_MANAGEMENT_FEE_PERIOD_IN_S',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MIN_MAXIMUM_NET_DEPOSITS',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MIN_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'MIN_MINIMUM_WITHDRAWAL_QUANTITY',
-    values?: undefined,
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'WORD_SIZE_IN_BYTES',
+    functionFragment: 'MIN_MAXIMUM_VAULT_CONFIGURATIONS',
     values?: undefined,
   ): string;
   encodeFunctionData(
@@ -399,6 +429,11 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     values: [BigNumberish, AddressLike, BytesLike],
   ): string;
   encodeFunctionData(
+    functionFragment: 'cancelPendingWithdrawalForExitedDepositorWallet',
+    values: [AddressLike, BytesLike],
+  ): string;
+  encodeFunctionData(functionFragment: 'custodian', values?: undefined): string;
+  encodeFunctionData(
     functionFragment: 'deposit',
     values: [
       BigNumberish,
@@ -410,10 +445,17 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     ],
   ): string;
   encodeFunctionData(
+    functionFragment: 'domainSeparatorV4',
+    values?: undefined,
+  ): string;
+  encodeFunctionData(
+    functionFragment: 'eip712Domain',
+    values?: undefined,
+  ): string;
+  encodeFunctionData(
     functionFragment: 'emitEventsForFrontOfDepositAndWithdrawalQueues',
     values: [AddressLike],
   ): string;
-  encodeFunctionData(functionFragment: 'exchange', values?: undefined): string;
   encodeFunctionData(
     functionFragment: 'exitWallet',
     values: [AddressLike],
@@ -424,10 +466,6 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
   ): string;
   encodeFunctionData(
     functionFragment: 'initiateManagedAccountUpgrade',
-    values: [BytesLike],
-  ): string;
-  encodeFunctionData(
-    functionFragment: 'intervalTick',
     values: [BytesLike],
   ): string;
   encodeFunctionData(
@@ -455,6 +493,10 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     values: [AddressLike, AddressLike],
   ): string;
   encodeFunctionData(
+    functionFragment: 'loadVaultBalanceForWalletSummary',
+    values: [AddressLike, AddressLike],
+  ): string;
+  encodeFunctionData(
     functionFragment: 'loadVaultDepositQueueItem',
     values: [AddressLike, BigNumberish],
   ): string;
@@ -479,7 +521,7 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: 'minimumWithdrawalQuantity',
+    functionFragment: 'maximumVaultConfigurations',
     values?: undefined,
   ): string;
   encodeFunctionData(
@@ -519,11 +561,15 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     values: [boolean, boolean],
   ): string;
   encodeFunctionData(
+    functionFragment: 'setExchangeCarryFeeMultiplier',
+    values: [AddressLike, BigNumberish],
+  ): string;
+  encodeFunctionData(
     functionFragment: 'setManagedAccountUpgradeBlockTimestampDelay',
     values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: 'setMinimumWithdrawalQuantity',
+    functionFragment: 'setMaximumVaultConfigurations',
     values: [BigNumberish],
   ): string;
   encodeFunctionData(
@@ -555,57 +601,25 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     functionFragment: 'withdrawalDispatcherWallet',
     values?: undefined,
   ): string;
+  encodeFunctionData(
+    functionFragment: 'withdrawalLimitWindowSizeInS',
+    values?: undefined,
+  ): string;
 
   decodeFunctionResult(
-    functionFragment: 'INITIAL_SHARE_PRICE',
+    functionFragment: 'MAX_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: 'MAX_CARRY_FEE_MULTIPLIER',
+    functionFragment: 'MAX_MAXIMUM_VAULT_CONFIGURATIONS',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: 'MAX_DEPOSIT_FEE_MULTIPLIER',
+    functionFragment: 'MIN_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: 'MAX_MANAGEMENT_FEE_MULTIPLIER',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MAX_MANAGEMENT_FEE_PERIOD_IN_S',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MAX_MAXIMUM_NET_DEPOSITS',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MAX_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MAX_MINIMUM_WITHDRAWAL_QUANTITY',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MIN_MANAGEMENT_FEE_PERIOD_IN_S',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MIN_MAXIMUM_NET_DEPOSITS',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MIN_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'MIN_MINIMUM_WITHDRAWAL_QUANTITY',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'WORD_SIZE_IN_BYTES',
+    functionFragment: 'MIN_MAXIMUM_VAULT_CONFIGURATIONS',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
@@ -632,12 +646,24 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     functionFragment: 'cancelPendingWithdrawal',
     data: BytesLike,
   ): Result;
+  decodeFunctionResult(
+    functionFragment: 'cancelPendingWithdrawalForExitedDepositorWallet',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'custodian', data: BytesLike): Result;
   decodeFunctionResult(functionFragment: 'deposit', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'domainSeparatorV4',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'eip712Domain',
+    data: BytesLike,
+  ): Result;
   decodeFunctionResult(
     functionFragment: 'emitEventsForFrontOfDepositAndWithdrawalQueues',
     data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: 'exchange', data: BytesLike): Result;
   decodeFunctionResult(functionFragment: 'exitWallet', data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: 'finalizeManagedAccountUpgrade',
@@ -645,10 +671,6 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
   ): Result;
   decodeFunctionResult(
     functionFragment: 'initiateManagedAccountUpgrade',
-    data: BytesLike,
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: 'intervalTick',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
@@ -676,6 +698,10 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
+    functionFragment: 'loadVaultBalanceForWalletSummary',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
     functionFragment: 'loadVaultDepositQueueItem',
     data: BytesLike,
   ): Result;
@@ -700,7 +726,7 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: 'minimumWithdrawalQuantity',
+    functionFragment: 'maximumVaultConfigurations',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
@@ -737,11 +763,15 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
+    functionFragment: 'setExchangeCarryFeeMultiplier',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
     functionFragment: 'setManagedAccountUpgradeBlockTimestampDelay',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: 'setMinimumWithdrawalQuantity',
+    functionFragment: 'setMaximumVaultConfigurations',
     data: BytesLike,
   ): Result;
   decodeFunctionResult(functionFragment: 'setOwner', data: BytesLike): Result;
@@ -770,6 +800,10 @@ export interface ProfitShareVaultProvider_v1Interface extends Interface {
     functionFragment: 'withdrawalDispatcherWallet',
     data: BytesLike,
   ): Result;
+  decodeFunctionResult(
+    functionFragment: 'withdrawalLimitWindowSizeInS',
+    data: BytesLike,
+  ): Result;
 }
 
 export namespace AddManagedAccountsDisabledAdminEvent {
@@ -786,6 +820,28 @@ export namespace AddManagedAccountsEnabledAdminEvent {
   export type InputTuple = [];
   export type OutputTuple = [];
   export interface OutputObject {}
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace CarryFeeDepositFailedEvent {
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    quantityInAssetUnits: BigNumberish,
+    errorData: BytesLike,
+  ];
+  export type OutputTuple = [
+    managerWallet: string,
+    quantityInAssetUnits: bigint,
+    errorData: string,
+  ];
+  export interface OutputObject {
+    managerWallet: string;
+    quantityInAssetUnits: bigint;
+    errorData: string;
+  }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
   export type Log = TypedEventLog<Event>;
@@ -873,6 +929,63 @@ export namespace DepositsEnabledAdminEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
+export namespace EIP712DomainChangedEvent {
+  export type InputTuple = [];
+  export type OutputTuple = [];
+  export interface OutputObject {}
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ExchangeCarryFeeDepositFailedEvent {
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    feeWallet: AddressLike,
+    quantityInAssetUnits: BigNumberish,
+    errorData: BytesLike,
+  ];
+  export type OutputTuple = [
+    managerWallet: string,
+    feeWallet: string,
+    quantityInAssetUnits: bigint,
+    errorData: string,
+  ];
+  export interface OutputObject {
+    managerWallet: string;
+    feeWallet: string;
+    quantityInAssetUnits: bigint;
+    errorData: string;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ExchangeCarryFeeMultiplierChangedEvent {
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    previousValue: BigNumberish,
+    newValue: BigNumberish,
+  ];
+  export type OutputTuple = [
+    managerWallet: string,
+    previousValue: bigint,
+    newValue: bigint,
+  ];
+  export interface OutputObject {
+    managerWallet: string;
+    previousValue: bigint;
+    newValue: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
 export namespace LiquidatedVaultPendingDepositRefundFailedEvent {
   export type InputTuple = [
     depositorWallet: AddressLike,
@@ -896,10 +1009,14 @@ export namespace LiquidatedVaultPendingDepositRefundFailedEvent {
 }
 
 export namespace ManagedAccountAddedEvent {
-  export type InputTuple = [managerWallet: AddressLike];
-  export type OutputTuple = [managerWallet: string];
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    configuration: BytesLike,
+  ];
+  export type OutputTuple = [managerWallet: string, configuration: string];
   export interface OutputObject {
     managerWallet: string;
+    configuration: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -936,10 +1053,14 @@ export namespace ManagedAccountUpgradeCanceledEvent {
 }
 
 export namespace ManagedAccountUpgradeFinalizedEvent {
-  export type InputTuple = [managerWallet: AddressLike];
-  export type OutputTuple = [managerWallet: string];
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    configuration: BytesLike,
+  ];
+  export type OutputTuple = [managerWallet: string, configuration: string];
   export interface OutputObject {
     managerWallet: string;
+    configuration: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -951,14 +1072,17 @@ export namespace ManagedAccountUpgradeInitiatedEvent {
   export type InputTuple = [
     managerWallet: AddressLike,
     blockTimestampThreshold: BigNumberish,
+    configuration: BytesLike,
   ];
   export type OutputTuple = [
     managerWallet: string,
     blockTimestampThreshold: bigint,
+    configuration: string,
   ];
   export interface OutputObject {
     managerWallet: string;
     blockTimestampThreshold: bigint;
+    configuration: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -966,7 +1090,19 @@ export namespace ManagedAccountUpgradeInitiatedEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
-export namespace MinimumWithdrawalQuantityChangedEvent {
+export namespace ManagerWalletLiquidatedEvent {
+  export type InputTuple = [managerWallet: AddressLike];
+  export type OutputTuple = [managerWallet: string];
+  export interface OutputObject {
+    managerWallet: string;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace MaximumVaultConfigurationsChangedEvent {
   export type InputTuple = [
     previousValue: BigNumberish,
     newValue: BigNumberish,
@@ -982,11 +1118,24 @@ export namespace MinimumWithdrawalQuantityChangedEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
-export namespace VaultLiquidatedEvent {
-  export type InputTuple = [managerWallet: AddressLike];
-  export type OutputTuple = [managerWallet: string];
+export namespace QuoteAssetTransferFailedEvent {
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    depositorWallet: AddressLike,
+    quantityInAssetUnits: BigNumberish,
+    errorData: BytesLike,
+  ];
+  export type OutputTuple = [
+    managerWallet: string,
+    depositorWallet: string,
+    quantityInAssetUnits: bigint,
+    errorData: string,
+  ];
   export interface OutputObject {
     managerWallet: string;
+    depositorWallet: string;
+    quantityInAssetUnits: bigint;
+    errorData: string;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -1088,6 +1237,28 @@ export namespace WithdrawalFromManagedAccountCanceledEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
+export namespace WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent {
+  export type InputTuple = [
+    managerWallet: AddressLike,
+    depositorWallet: AddressLike,
+    shares: BigNumberish,
+  ];
+  export type OutputTuple = [
+    managerWallet: string,
+    depositorWallet: string,
+    shares: bigint,
+  ];
+  export interface OutputObject {
+    managerWallet: string;
+    depositorWallet: string;
+    shares: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
 export namespace WithdrawalFromManagedAccountReadyToApplyEvent {
   export type InputTuple = [
     withdrawal: WithdrawalFromManagedAccountStruct,
@@ -1153,39 +1324,21 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     event?: TCEvent,
   ): Promise<this>;
 
-  INITIAL_SHARE_PRICE: TypedContractMethod<[], [bigint], 'view'>;
-
-  MAX_CARRY_FEE_MULTIPLIER: TypedContractMethod<[], [bigint], 'view'>;
-
-  MAX_DEPOSIT_FEE_MULTIPLIER: TypedContractMethod<[], [bigint], 'view'>;
-
-  MAX_MANAGEMENT_FEE_MULTIPLIER: TypedContractMethod<[], [bigint], 'view'>;
-
-  MAX_MANAGEMENT_FEE_PERIOD_IN_S: TypedContractMethod<[], [bigint], 'view'>;
-
-  MAX_MAXIMUM_NET_DEPOSITS: TypedContractMethod<[], [bigint], 'view'>;
-
-  MAX_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT: TypedContractMethod<
+  MAX_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S: TypedContractMethod<
     [],
     [bigint],
     'view'
   >;
 
-  MAX_MINIMUM_WITHDRAWAL_QUANTITY: TypedContractMethod<[], [bigint], 'view'>;
+  MAX_MAXIMUM_VAULT_CONFIGURATIONS: TypedContractMethod<[], [bigint], 'view'>;
 
-  MIN_MANAGEMENT_FEE_PERIOD_IN_S: TypedContractMethod<[], [bigint], 'view'>;
-
-  MIN_MAXIMUM_NET_DEPOSITS: TypedContractMethod<[], [bigint], 'view'>;
-
-  MIN_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT: TypedContractMethod<
+  MIN_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S: TypedContractMethod<
     [],
     [bigint],
     'view'
   >;
 
-  MIN_MINIMUM_WITHDRAWAL_QUANTITY: TypedContractMethod<[], [bigint], 'view'>;
-
-  WORD_SIZE_IN_BYTES: TypedContractMethod<[], [bigint], 'view'>;
+  MIN_MAXIMUM_VAULT_CONFIGURATIONS: TypedContractMethod<[], [bigint], 'view'>;
 
   addManagedAccount: TypedContractMethod<
     [managerWallet: AddressLike, payload: BytesLike],
@@ -1228,6 +1381,14 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     'nonpayable'
   >;
 
+  cancelPendingWithdrawalForExitedDepositorWallet: TypedContractMethod<
+    [managerWallet: AddressLike, withdrawalHash: BytesLike],
+    [void],
+    'nonpayable'
+  >;
+
+  custodian: TypedContractMethod<[], [string], 'view'>;
+
   deposit: TypedContractMethod<
     [
       depositIndex: BigNumberish,
@@ -1235,10 +1396,28 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       sourceWallet: AddressLike,
       depositorWallet: AddressLike,
       managerWallet: AddressLike,
-      payload: BytesLike,
+      managedAccountProviderPayload: BytesLike,
     ],
     [void],
     'nonpayable'
+  >;
+
+  domainSeparatorV4: TypedContractMethod<[], [string], 'view'>;
+
+  eip712Domain: TypedContractMethod<
+    [],
+    [
+      [string, string, string, bigint, string, string, bigint[]] & {
+        fields: string;
+        name: string;
+        version: string;
+        chainId: bigint;
+        verifyingContract: string;
+        salt: string;
+        extensions: bigint[];
+      },
+    ],
+    'view'
   >;
 
   emitEventsForFrontOfDepositAndWithdrawalQueues: TypedContractMethod<
@@ -1246,8 +1425,6 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     [void],
     'nonpayable'
   >;
-
-  exchange: TypedContractMethod<[], [string], 'view'>;
 
   exitWallet: TypedContractMethod<
     [managerWallet: AddressLike],
@@ -1262,8 +1439,6 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     [void],
     'nonpayable'
   >;
-
-  intervalTick: TypedContractMethod<[payload: BytesLike], [void], 'nonpayable'>;
 
   isAddManagedAccountEnabled: TypedContractMethod<[], [boolean], 'view'>;
 
@@ -1294,6 +1469,12 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
   loadVaultBalanceForWallet: TypedContractMethod<
     [managerWallet: AddressLike, depositorWallet: AddressLike],
     [ProfitShareVaultProvider_v1.VaultBalanceForWalletStructOutput],
+    'view'
+  >;
+
+  loadVaultBalanceForWalletSummary: TypedContractMethod<
+    [managerWallet: AddressLike, depositorWallet: AddressLike],
+    [ProfitShareVaultProvider_v1.VaultBalanceForWalletSummaryStructOutput],
     'view'
   >;
 
@@ -1333,7 +1514,7 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     'view'
   >;
 
-  minimumWithdrawalQuantity: TypedContractMethod<[], [bigint], 'view'>;
+  maximumVaultConfigurations: TypedContractMethod<[], [bigint], 'view'>;
 
   ownerWallet: TypedContractMethod<[], [string], 'view'>;
 
@@ -1373,14 +1554,20 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     'nonpayable'
   >;
 
+  setExchangeCarryFeeMultiplier: TypedContractMethod<
+    [managerWallet: AddressLike, newExchangeCarryFeeMultiplier: BigNumberish],
+    [void],
+    'nonpayable'
+  >;
+
   setManagedAccountUpgradeBlockTimestampDelay: TypedContractMethod<
     [newManagedAccountUpgradeBlockTimestampDelayInS: BigNumberish],
     [void],
     'nonpayable'
   >;
 
-  setMinimumWithdrawalQuantity: TypedContractMethod<
-    [newMinimumWithdrawalQuantity: BigNumberish],
+  setMaximumVaultConfigurations: TypedContractMethod<
+    [newMaximumVaultConfigurations: BigNumberish],
     [void],
     'nonpayable'
   >;
@@ -1431,48 +1618,23 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
 
   withdrawalDispatcherWallet: TypedContractMethod<[], [string], 'view'>;
 
+  withdrawalLimitWindowSizeInS: TypedContractMethod<[], [bigint], 'view'>;
+
   getFunction<T extends ContractMethod = ContractMethod>(
     key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: 'INITIAL_SHARE_PRICE',
+    nameOrSignature: 'MAX_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
   ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: 'MAX_CARRY_FEE_MULTIPLIER',
+    nameOrSignature: 'MAX_MAXIMUM_VAULT_CONFIGURATIONS',
   ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: 'MAX_DEPOSIT_FEE_MULTIPLIER',
+    nameOrSignature: 'MIN_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
   ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: 'MAX_MANAGEMENT_FEE_MULTIPLIER',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MAX_MANAGEMENT_FEE_PERIOD_IN_S',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MAX_MAXIMUM_NET_DEPOSITS',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MAX_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MAX_MINIMUM_WITHDRAWAL_QUANTITY',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MIN_MANAGEMENT_FEE_PERIOD_IN_S',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MIN_MAXIMUM_NET_DEPOSITS',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MIN_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'MIN_MINIMUM_WITHDRAWAL_QUANTITY',
-  ): TypedContractMethod<[], [bigint], 'view'>;
-  getFunction(
-    nameOrSignature: 'WORD_SIZE_IN_BYTES',
+    nameOrSignature: 'MIN_MAXIMUM_VAULT_CONFIGURATIONS',
   ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
     nameOrSignature: 'addManagedAccount',
@@ -1522,6 +1684,16 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     'nonpayable'
   >;
   getFunction(
+    nameOrSignature: 'cancelPendingWithdrawalForExitedDepositorWallet',
+  ): TypedContractMethod<
+    [managerWallet: AddressLike, withdrawalHash: BytesLike],
+    [void],
+    'nonpayable'
+  >;
+  getFunction(
+    nameOrSignature: 'custodian',
+  ): TypedContractMethod<[], [string], 'view'>;
+  getFunction(
     nameOrSignature: 'deposit',
   ): TypedContractMethod<
     [
@@ -1530,17 +1702,32 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       sourceWallet: AddressLike,
       depositorWallet: AddressLike,
       managerWallet: AddressLike,
-      payload: BytesLike,
+      managedAccountProviderPayload: BytesLike,
     ],
     [void],
     'nonpayable'
   >;
   getFunction(
+    nameOrSignature: 'domainSeparatorV4',
+  ): TypedContractMethod<[], [string], 'view'>;
+  getFunction(nameOrSignature: 'eip712Domain'): TypedContractMethod<
+    [],
+    [
+      [string, string, string, bigint, string, string, bigint[]] & {
+        fields: string;
+        name: string;
+        version: string;
+        chainId: bigint;
+        verifyingContract: string;
+        salt: string;
+        extensions: bigint[];
+      },
+    ],
+    'view'
+  >;
+  getFunction(
     nameOrSignature: 'emitEventsForFrontOfDepositAndWithdrawalQueues',
   ): TypedContractMethod<[managerWallet: AddressLike], [void], 'nonpayable'>;
-  getFunction(
-    nameOrSignature: 'exchange',
-  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
     nameOrSignature: 'exitWallet',
   ): TypedContractMethod<[managerWallet: AddressLike], [void], 'nonpayable'>;
@@ -1549,9 +1736,6 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
   ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
     nameOrSignature: 'initiateManagedAccountUpgrade',
-  ): TypedContractMethod<[payload: BytesLike], [void], 'nonpayable'>;
-  getFunction(
-    nameOrSignature: 'intervalTick',
   ): TypedContractMethod<[payload: BytesLike], [void], 'nonpayable'>;
   getFunction(
     nameOrSignature: 'isAddManagedAccountEnabled',
@@ -1573,6 +1757,13 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
   ): TypedContractMethod<
     [managerWallet: AddressLike, depositorWallet: AddressLike],
     [ProfitShareVaultProvider_v1.VaultBalanceForWalletStructOutput],
+    'view'
+  >;
+  getFunction(
+    nameOrSignature: 'loadVaultBalanceForWalletSummary',
+  ): TypedContractMethod<
+    [managerWallet: AddressLike, depositorWallet: AddressLike],
+    [ProfitShareVaultProvider_v1.VaultBalanceForWalletSummaryStructOutput],
     'view'
   >;
   getFunction(
@@ -1606,7 +1797,7 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     nameOrSignature: 'managedAccountUpgradeBlockTimestampDelayInS',
   ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: 'minimumWithdrawalQuantity',
+    nameOrSignature: 'maximumVaultConfigurations',
   ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
     nameOrSignature: 'ownerWallet',
@@ -1644,6 +1835,13 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     'nonpayable'
   >;
   getFunction(
+    nameOrSignature: 'setExchangeCarryFeeMultiplier',
+  ): TypedContractMethod<
+    [managerWallet: AddressLike, newExchangeCarryFeeMultiplier: BigNumberish],
+    [void],
+    'nonpayable'
+  >;
+  getFunction(
     nameOrSignature: 'setManagedAccountUpgradeBlockTimestampDelay',
   ): TypedContractMethod<
     [newManagedAccountUpgradeBlockTimestampDelayInS: BigNumberish],
@@ -1651,9 +1849,9 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     'nonpayable'
   >;
   getFunction(
-    nameOrSignature: 'setMinimumWithdrawalQuantity',
+    nameOrSignature: 'setMaximumVaultConfigurations',
   ): TypedContractMethod<
-    [newMinimumWithdrawalQuantity: BigNumberish],
+    [newMaximumVaultConfigurations: BigNumberish],
     [void],
     'nonpayable'
   >;
@@ -1711,6 +1909,9 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
   getFunction(
     nameOrSignature: 'withdrawalDispatcherWallet',
   ): TypedContractMethod<[], [string], 'view'>;
+  getFunction(
+    nameOrSignature: 'withdrawalLimitWindowSizeInS',
+  ): TypedContractMethod<[], [bigint], 'view'>;
 
   getEvent(
     key: 'AddManagedAccountsDisabledAdmin',
@@ -1725,6 +1926,13 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     AddManagedAccountsEnabledAdminEvent.InputTuple,
     AddManagedAccountsEnabledAdminEvent.OutputTuple,
     AddManagedAccountsEnabledAdminEvent.OutputObject
+  >;
+  getEvent(
+    key: 'CarryFeeDepositFailed',
+  ): TypedContractEvent<
+    CarryFeeDepositFailedEvent.InputTuple,
+    CarryFeeDepositFailedEvent.OutputTuple,
+    CarryFeeDepositFailedEvent.OutputObject
   >;
   getEvent(
     key: 'DepositToManagedAccountReadyToApply',
@@ -1760,6 +1968,27 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     DepositsEnabledAdminEvent.InputTuple,
     DepositsEnabledAdminEvent.OutputTuple,
     DepositsEnabledAdminEvent.OutputObject
+  >;
+  getEvent(
+    key: 'EIP712DomainChanged',
+  ): TypedContractEvent<
+    EIP712DomainChangedEvent.InputTuple,
+    EIP712DomainChangedEvent.OutputTuple,
+    EIP712DomainChangedEvent.OutputObject
+  >;
+  getEvent(
+    key: 'ExchangeCarryFeeDepositFailed',
+  ): TypedContractEvent<
+    ExchangeCarryFeeDepositFailedEvent.InputTuple,
+    ExchangeCarryFeeDepositFailedEvent.OutputTuple,
+    ExchangeCarryFeeDepositFailedEvent.OutputObject
+  >;
+  getEvent(
+    key: 'ExchangeCarryFeeMultiplierChanged',
+  ): TypedContractEvent<
+    ExchangeCarryFeeMultiplierChangedEvent.InputTuple,
+    ExchangeCarryFeeMultiplierChangedEvent.OutputTuple,
+    ExchangeCarryFeeMultiplierChangedEvent.OutputObject
   >;
   getEvent(
     key: 'LiquidatedVaultPendingDepositRefundFailed',
@@ -1804,18 +2033,25 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     ManagedAccountUpgradeInitiatedEvent.OutputObject
   >;
   getEvent(
-    key: 'MinimumWithdrawalQuantityChanged',
+    key: 'ManagerWalletLiquidated',
   ): TypedContractEvent<
-    MinimumWithdrawalQuantityChangedEvent.InputTuple,
-    MinimumWithdrawalQuantityChangedEvent.OutputTuple,
-    MinimumWithdrawalQuantityChangedEvent.OutputObject
+    ManagerWalletLiquidatedEvent.InputTuple,
+    ManagerWalletLiquidatedEvent.OutputTuple,
+    ManagerWalletLiquidatedEvent.OutputObject
   >;
   getEvent(
-    key: 'VaultLiquidated',
+    key: 'MaximumVaultConfigurationsChanged',
   ): TypedContractEvent<
-    VaultLiquidatedEvent.InputTuple,
-    VaultLiquidatedEvent.OutputTuple,
-    VaultLiquidatedEvent.OutputObject
+    MaximumVaultConfigurationsChangedEvent.InputTuple,
+    MaximumVaultConfigurationsChangedEvent.OutputTuple,
+    MaximumVaultConfigurationsChangedEvent.OutputObject
+  >;
+  getEvent(
+    key: 'QuoteAssetTransferFailed',
+  ): TypedContractEvent<
+    QuoteAssetTransferFailedEvent.InputTuple,
+    QuoteAssetTransferFailedEvent.OutputTuple,
+    QuoteAssetTransferFailedEvent.OutputObject
   >;
   getEvent(
     key: 'VaultSharesBurned',
@@ -1846,6 +2082,13 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
     WithdrawalFromManagedAccountCanceledEvent.OutputObject
   >;
   getEvent(
+    key: 'WithdrawalFromManagedAccountForExitedDepositorWalletCanceled',
+  ): TypedContractEvent<
+    WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.InputTuple,
+    WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.OutputTuple,
+    WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.OutputObject
+  >;
+  getEvent(
     key: 'WithdrawalFromManagedAccountReadyToApply',
   ): TypedContractEvent<
     WithdrawalFromManagedAccountReadyToApplyEvent.InputTuple,
@@ -1874,6 +2117,17 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       AddManagedAccountsEnabledAdminEvent.InputTuple,
       AddManagedAccountsEnabledAdminEvent.OutputTuple,
       AddManagedAccountsEnabledAdminEvent.OutputObject
+    >;
+
+    'CarryFeeDepositFailed(address,uint256,bytes)': TypedContractEvent<
+      CarryFeeDepositFailedEvent.InputTuple,
+      CarryFeeDepositFailedEvent.OutputTuple,
+      CarryFeeDepositFailedEvent.OutputObject
+    >;
+    CarryFeeDepositFailed: TypedContractEvent<
+      CarryFeeDepositFailedEvent.InputTuple,
+      CarryFeeDepositFailedEvent.OutputTuple,
+      CarryFeeDepositFailedEvent.OutputObject
     >;
 
     'DepositToManagedAccountReadyToApply(uint64,uint64,address,address,address)': TypedContractEvent<
@@ -1931,6 +2185,39 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       DepositsEnabledAdminEvent.OutputObject
     >;
 
+    'EIP712DomainChanged()': TypedContractEvent<
+      EIP712DomainChangedEvent.InputTuple,
+      EIP712DomainChangedEvent.OutputTuple,
+      EIP712DomainChangedEvent.OutputObject
+    >;
+    EIP712DomainChanged: TypedContractEvent<
+      EIP712DomainChangedEvent.InputTuple,
+      EIP712DomainChangedEvent.OutputTuple,
+      EIP712DomainChangedEvent.OutputObject
+    >;
+
+    'ExchangeCarryFeeDepositFailed(address,address,uint256,bytes)': TypedContractEvent<
+      ExchangeCarryFeeDepositFailedEvent.InputTuple,
+      ExchangeCarryFeeDepositFailedEvent.OutputTuple,
+      ExchangeCarryFeeDepositFailedEvent.OutputObject
+    >;
+    ExchangeCarryFeeDepositFailed: TypedContractEvent<
+      ExchangeCarryFeeDepositFailedEvent.InputTuple,
+      ExchangeCarryFeeDepositFailedEvent.OutputTuple,
+      ExchangeCarryFeeDepositFailedEvent.OutputObject
+    >;
+
+    'ExchangeCarryFeeMultiplierChanged(address,uint64,uint64)': TypedContractEvent<
+      ExchangeCarryFeeMultiplierChangedEvent.InputTuple,
+      ExchangeCarryFeeMultiplierChangedEvent.OutputTuple,
+      ExchangeCarryFeeMultiplierChangedEvent.OutputObject
+    >;
+    ExchangeCarryFeeMultiplierChanged: TypedContractEvent<
+      ExchangeCarryFeeMultiplierChangedEvent.InputTuple,
+      ExchangeCarryFeeMultiplierChangedEvent.OutputTuple,
+      ExchangeCarryFeeMultiplierChangedEvent.OutputObject
+    >;
+
     'LiquidatedVaultPendingDepositRefundFailed(address,uint256,bytes)': TypedContractEvent<
       LiquidatedVaultPendingDepositRefundFailedEvent.InputTuple,
       LiquidatedVaultPendingDepositRefundFailedEvent.OutputTuple,
@@ -1942,7 +2229,7 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       LiquidatedVaultPendingDepositRefundFailedEvent.OutputObject
     >;
 
-    'ManagedAccountAdded(address)': TypedContractEvent<
+    'ManagedAccountAdded(address,bytes)': TypedContractEvent<
       ManagedAccountAddedEvent.InputTuple,
       ManagedAccountAddedEvent.OutputTuple,
       ManagedAccountAddedEvent.OutputObject
@@ -1975,7 +2262,7 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       ManagedAccountUpgradeCanceledEvent.OutputObject
     >;
 
-    'ManagedAccountUpgradeFinalized(address)': TypedContractEvent<
+    'ManagedAccountUpgradeFinalized(address,bytes)': TypedContractEvent<
       ManagedAccountUpgradeFinalizedEvent.InputTuple,
       ManagedAccountUpgradeFinalizedEvent.OutputTuple,
       ManagedAccountUpgradeFinalizedEvent.OutputObject
@@ -1986,7 +2273,7 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       ManagedAccountUpgradeFinalizedEvent.OutputObject
     >;
 
-    'ManagedAccountUpgradeInitiated(address,uint256)': TypedContractEvent<
+    'ManagedAccountUpgradeInitiated(address,uint256,bytes)': TypedContractEvent<
       ManagedAccountUpgradeInitiatedEvent.InputTuple,
       ManagedAccountUpgradeInitiatedEvent.OutputTuple,
       ManagedAccountUpgradeInitiatedEvent.OutputObject
@@ -1997,26 +2284,37 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       ManagedAccountUpgradeInitiatedEvent.OutputObject
     >;
 
-    'MinimumWithdrawalQuantityChanged(uint256,uint256)': TypedContractEvent<
-      MinimumWithdrawalQuantityChangedEvent.InputTuple,
-      MinimumWithdrawalQuantityChangedEvent.OutputTuple,
-      MinimumWithdrawalQuantityChangedEvent.OutputObject
+    'ManagerWalletLiquidated(address)': TypedContractEvent<
+      ManagerWalletLiquidatedEvent.InputTuple,
+      ManagerWalletLiquidatedEvent.OutputTuple,
+      ManagerWalletLiquidatedEvent.OutputObject
     >;
-    MinimumWithdrawalQuantityChanged: TypedContractEvent<
-      MinimumWithdrawalQuantityChangedEvent.InputTuple,
-      MinimumWithdrawalQuantityChangedEvent.OutputTuple,
-      MinimumWithdrawalQuantityChangedEvent.OutputObject
+    ManagerWalletLiquidated: TypedContractEvent<
+      ManagerWalletLiquidatedEvent.InputTuple,
+      ManagerWalletLiquidatedEvent.OutputTuple,
+      ManagerWalletLiquidatedEvent.OutputObject
     >;
 
-    'VaultLiquidated(address)': TypedContractEvent<
-      VaultLiquidatedEvent.InputTuple,
-      VaultLiquidatedEvent.OutputTuple,
-      VaultLiquidatedEvent.OutputObject
+    'MaximumVaultConfigurationsChanged(uint256,uint256)': TypedContractEvent<
+      MaximumVaultConfigurationsChangedEvent.InputTuple,
+      MaximumVaultConfigurationsChangedEvent.OutputTuple,
+      MaximumVaultConfigurationsChangedEvent.OutputObject
     >;
-    VaultLiquidated: TypedContractEvent<
-      VaultLiquidatedEvent.InputTuple,
-      VaultLiquidatedEvent.OutputTuple,
-      VaultLiquidatedEvent.OutputObject
+    MaximumVaultConfigurationsChanged: TypedContractEvent<
+      MaximumVaultConfigurationsChangedEvent.InputTuple,
+      MaximumVaultConfigurationsChangedEvent.OutputTuple,
+      MaximumVaultConfigurationsChangedEvent.OutputObject
+    >;
+
+    'QuoteAssetTransferFailed(address,address,uint256,bytes)': TypedContractEvent<
+      QuoteAssetTransferFailedEvent.InputTuple,
+      QuoteAssetTransferFailedEvent.OutputTuple,
+      QuoteAssetTransferFailedEvent.OutputObject
+    >;
+    QuoteAssetTransferFailed: TypedContractEvent<
+      QuoteAssetTransferFailedEvent.InputTuple,
+      QuoteAssetTransferFailedEvent.OutputTuple,
+      QuoteAssetTransferFailedEvent.OutputObject
     >;
 
     'VaultSharesBurned(address,address,uint64,uint64,uint64,uint64)': TypedContractEvent<
@@ -2061,6 +2359,17 @@ export interface ProfitShareVaultProvider_v1 extends BaseContract {
       WithdrawalFromManagedAccountCanceledEvent.InputTuple,
       WithdrawalFromManagedAccountCanceledEvent.OutputTuple,
       WithdrawalFromManagedAccountCanceledEvent.OutputObject
+    >;
+
+    'WithdrawalFromManagedAccountForExitedDepositorWalletCanceled(address,address,uint64)': TypedContractEvent<
+      WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.InputTuple,
+      WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.OutputTuple,
+      WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.OutputObject
+    >;
+    WithdrawalFromManagedAccountForExitedDepositorWalletCanceled: TypedContractEvent<
+      WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.InputTuple,
+      WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.OutputTuple,
+      WithdrawalFromManagedAccountForExitedDepositorWalletCanceledEvent.OutputObject
     >;
 
     'WithdrawalFromManagedAccountReadyToApply(tuple,uint64,uint256)': TypedContractEvent<

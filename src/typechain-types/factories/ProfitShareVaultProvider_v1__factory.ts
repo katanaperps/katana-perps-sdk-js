@@ -13,7 +13,22 @@ const _abi = [
     inputs: [
       {
         internalType: 'address',
-        name: 'exchange_',
+        name: 'custodian_',
+        type: 'address',
+      },
+      {
+        internalType: 'uint64',
+        name: 'withdrawalLimitWindowSizeInS_',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint256',
+        name: 'maximumVaultConfigurations_',
+        type: 'uint256',
+      },
+      {
+        internalType: 'address',
+        name: 'withdrawalDispatcherWallet_',
         type: 'address',
       },
     ],
@@ -48,6 +63,11 @@ const _abi = [
         name: 'maxValue',
         type: 'uint64',
       },
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
     ],
     name: 'CarryFeeMultiplierOutOfRange',
     type: 'error',
@@ -71,22 +91,6 @@ const _abi = [
   {
     inputs: [
       {
-        internalType: 'uint64',
-        name: 'value',
-        type: 'uint64',
-      },
-      {
-        internalType: 'uint64',
-        name: 'maxValue',
-        type: 'uint64',
-      },
-    ],
-    name: 'DepositFeeMultiplierOutOfRange',
-    type: 'error',
-  },
-  {
-    inputs: [
-      {
         internalType: 'uint128',
         name: 'maxValue',
         type: 'uint128',
@@ -97,34 +101,38 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'Duplicate',
+    name: 'DepositorWalletExited',
     type: 'error',
   },
   {
     inputs: [],
-    name: 'ECDSAInvalidSignature',
+    name: 'DepositorWalletNotExited',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'Duplicate',
     type: 'error',
   },
   {
     inputs: [
       {
-        internalType: 'uint256',
-        name: 'length',
-        type: 'uint256',
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
       },
-    ],
-    name: 'ECDSAInvalidSignatureLength',
-    type: 'error',
-  },
-  {
-    inputs: [
       {
-        internalType: 'bytes32',
-        name: 's',
-        type: 'bytes32',
+        internalType: 'uint64',
+        name: 'maxValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
       },
     ],
-    name: 'ECDSAInvalidSignatureS',
+    name: 'ExchangeCarryFeeMultiplierOutOfRange',
     type: 'error',
   },
   {
@@ -135,6 +143,22 @@ const _abi = [
   {
     inputs: [],
     name: 'ExitFundHasNoPositions',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+    ],
+    name: 'InitialDepositBelowMinimum',
     type: 'error',
   },
   {
@@ -170,24 +194,8 @@ const _abi = [
     type: 'error',
   },
   {
-    inputs: [
-      {
-        internalType: 'address',
-        name: 'managerWallet',
-        type: 'address',
-      },
-      {
-        internalType: 'uint256',
-        name: 'actualTimestampInS',
-        type: 'uint256',
-      },
-      {
-        internalType: 'uint256',
-        name: 'expectedTimestampInS',
-        type: 'uint256',
-      },
-    ],
-    name: 'IntervalTickTooSoon',
+    inputs: [],
+    name: 'InvalidBridgeAdapter',
     type: 'error',
   },
   {
@@ -208,7 +216,17 @@ const _abi = [
   },
   {
     inputs: [],
+    name: 'InvalidDepositPayload',
+    type: 'error',
+  },
+  {
+    inputs: [],
     name: 'InvalidDepositorWallet',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'InvalidManagedAccountProvider',
     type: 'error',
   },
   {
@@ -223,55 +241,17 @@ const _abi = [
   },
   {
     inputs: [],
+    name: 'InvalidShortString',
+    type: 'error',
+  },
+  {
+    inputs: [],
     name: 'InvalidWalletAddress',
     type: 'error',
   },
   {
     inputs: [],
     name: 'InvalidWalletSignature',
-    type: 'error',
-  },
-  {
-    inputs: [
-      {
-        internalType: 'uint64',
-        name: 'actualQuantity',
-        type: 'uint64',
-      },
-      {
-        internalType: 'uint64',
-        name: 'expectedQuantity',
-        type: 'uint64',
-      },
-    ],
-    name: 'InvalidWithdrawalGrossQuoteQuantity',
-    type: 'error',
-  },
-  {
-    inputs: [
-      {
-        internalType: 'bytes32',
-        name: 'withdrawalHash',
-        type: 'bytes32',
-      },
-    ],
-    name: 'InvalidWithdrawalHash',
-    type: 'error',
-  },
-  {
-    inputs: [
-      {
-        internalType: 'uint64',
-        name: 'value',
-        type: 'uint64',
-      },
-      {
-        internalType: 'uint64',
-        name: 'maxValue',
-        type: 'uint64',
-      },
-    ],
-    name: 'ManagementFeeMultiplierOutOfRange',
     type: 'error',
   },
   {
@@ -292,7 +272,60 @@ const _abi = [
         type: 'uint64',
       },
     ],
-    name: 'ManagementFeePeriodOutOfRange',
+    name: 'InvalidWithdrawalGrossQuoteQuantity',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'bytes32',
+        name: 'withdrawalHash',
+        type: 'bytes32',
+      },
+    ],
+    name: 'InvalidWithdrawalHash',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint256',
+        name: 'value',
+        type: 'uint256',
+      },
+      {
+        internalType: 'uint256',
+        name: 'maxValue',
+        type: 'uint256',
+      },
+      {
+        internalType: 'uint256',
+        name: 'minValue',
+        type: 'uint256',
+      },
+    ],
+    name: 'ManagedAccountUpgradeBlockTimestampDelayInSOutOfRange',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'maxValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+    ],
+    name: 'ManagementFeeMultiplierOutOfRange',
     type: 'error',
   },
   {
@@ -351,22 +384,33 @@ const _abi = [
   {
     inputs: [
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: 'value',
-        type: 'uint64',
+        type: 'uint256',
       },
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: 'maxValue',
-        type: 'uint64',
+        type: 'uint256',
       },
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: 'minValue',
-        type: 'uint64',
+        type: 'uint256',
       },
     ],
-    name: 'MinimumUnappliedWithdrawalAgeInSToInitiateExitOutOfRange',
+    name: 'MaximumVaultConfigurationsOutOfRange',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint256',
+        name: 'limit',
+        type: 'uint256',
+      },
+    ],
+    name: 'MaximumVaultConfigurationsReached',
     type: 'error',
   },
   {
@@ -387,7 +431,7 @@ const _abi = [
         type: 'uint64',
       },
     ],
-    name: 'MinimumWithdrawalQuantityOutOfRange',
+    name: 'MinimumUnappliedDepositOrWithdrawalAgeInSToInitiateExitOutOfRange',
     type: 'error',
   },
   {
@@ -428,12 +472,39 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'NotFound',
+    name: 'NotImplemented',
     type: 'error',
   },
   {
-    inputs: [],
-    name: 'NotImplemented',
+    inputs: [
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+    ],
+    name: 'RemainingSharesValueBelowWithdrawalMinimum',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint8',
+        name: 'bits',
+        type: 'uint8',
+      },
+      {
+        internalType: 'uint256',
+        name: 'value',
+        type: 'uint256',
+      },
+    ],
+    name: 'SafeCastOverflowedUintDowncast',
     type: 'error',
   },
   {
@@ -482,6 +553,17 @@ const _abi = [
     type: 'error',
   },
   {
+    inputs: [
+      {
+        internalType: 'string',
+        name: 'str',
+        type: 'string',
+      },
+    ],
+    name: 'StringTooLong',
+    type: 'error',
+  },
+  {
     inputs: [],
     name: 'TotalAccountValueIsNegative',
     type: 'error',
@@ -494,6 +576,11 @@ const _abi = [
   {
     inputs: [],
     name: 'ValueCanOnlyBetSetOnce',
+    type: 'error',
+  },
+  {
+    inputs: [],
+    name: 'VaultConfigurationUpgradeAlreadyInProgress',
     type: 'error',
   },
   {
@@ -561,6 +648,69 @@ const _abi = [
     inputs: [
       {
         internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'maxValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+    ],
+    name: 'WithdrawalLimitPercentForDepositorsOutOfRange',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'maxValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+    ],
+    name: 'WithdrawalLimitPercentForVaultOutOfRange',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'maxValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+    ],
+    name: 'WithdrawalLimitWindowSizeInSOutOfRange',
+    type: 'error',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'uint64',
         name: 'minValue',
         type: 'uint64',
       },
@@ -590,6 +740,22 @@ const _abi = [
     type: 'error',
   },
   {
+    inputs: [
+      {
+        internalType: 'uint64',
+        name: 'minValue',
+        type: 'uint64',
+      },
+      {
+        internalType: 'uint64',
+        name: 'value',
+        type: 'uint64',
+      },
+    ],
+    name: 'WithdrawalSharesValueBelowMinimumQuantity',
+    type: 'error',
+  },
+  {
     anonymous: false,
     inputs: [],
     name: 'AddManagedAccountsDisabledAdmin',
@@ -599,6 +765,31 @@ const _abi = [
     anonymous: false,
     inputs: [],
     name: 'AddManagedAccountsEnabledAdmin',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint256',
+        name: 'quantityInAssetUnits',
+        type: 'uint256',
+      },
+      {
+        indexed: false,
+        internalType: 'bytes',
+        name: 'errorData',
+        type: 'bytes',
+      },
+    ],
+    name: 'CarryFeeDepositFailed',
     type: 'event',
   },
   {
@@ -691,6 +882,68 @@ const _abi = [
   },
   {
     anonymous: false,
+    inputs: [],
+    name: 'EIP712DomainChanged',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'feeWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint256',
+        name: 'quantityInAssetUnits',
+        type: 'uint256',
+      },
+      {
+        indexed: false,
+        internalType: 'bytes',
+        name: 'errorData',
+        type: 'bytes',
+      },
+    ],
+    name: 'ExchangeCarryFeeDepositFailed',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint64',
+        name: 'previousValue',
+        type: 'uint64',
+      },
+      {
+        indexed: false,
+        internalType: 'uint64',
+        name: 'newValue',
+        type: 'uint64',
+      },
+    ],
+    name: 'ExchangeCarryFeeMultiplierChanged',
+    type: 'event',
+  },
+  {
+    anonymous: false,
     inputs: [
       {
         indexed: false,
@@ -722,6 +975,12 @@ const _abi = [
         internalType: 'address',
         name: 'managerWallet',
         type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'bytes',
+        name: 'configuration',
+        type: 'bytes',
       },
     ],
     name: 'ManagedAccountAdded',
@@ -768,6 +1027,12 @@ const _abi = [
         name: 'managerWallet',
         type: 'address',
       },
+      {
+        indexed: false,
+        internalType: 'bytes',
+        name: 'configuration',
+        type: 'bytes',
+      },
     ],
     name: 'ManagedAccountUpgradeFinalized',
     type: 'event',
@@ -787,8 +1052,27 @@ const _abi = [
         name: 'blockTimestampThreshold',
         type: 'uint256',
       },
+      {
+        indexed: false,
+        internalType: 'bytes',
+        name: 'configuration',
+        type: 'bytes',
+      },
     ],
     name: 'ManagedAccountUpgradeInitiated',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+    ],
+    name: 'ManagerWalletLiquidated',
     type: 'event',
   },
   {
@@ -807,20 +1091,38 @@ const _abi = [
         type: 'uint256',
       },
     ],
-    name: 'MinimumWithdrawalQuantityChanged',
+    name: 'MaximumVaultConfigurationsChanged',
     type: 'event',
   },
   {
     anonymous: false,
     inputs: [
       {
-        indexed: false,
+        indexed: true,
         internalType: 'address',
         name: 'managerWallet',
         type: 'address',
       },
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'depositorWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint256',
+        name: 'quantityInAssetUnits',
+        type: 'uint256',
+      },
+      {
+        indexed: false,
+        internalType: 'bytes',
+        name: 'errorData',
+        type: 'bytes',
+      },
     ],
-    name: 'VaultLiquidated',
+    name: 'QuoteAssetTransferFailed',
     type: 'event',
   },
   {
@@ -945,6 +1247,31 @@ const _abi = [
       },
     ],
     name: 'WithdrawalFromManagedAccountCanceled',
+    type: 'event',
+  },
+  {
+    anonymous: false,
+    inputs: [
+      {
+        indexed: true,
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'address',
+        name: 'depositorWallet',
+        type: 'address',
+      },
+      {
+        indexed: false,
+        internalType: 'uint64',
+        name: 'shares',
+        type: 'uint64',
+      },
+    ],
+    name: 'WithdrawalFromManagedAccountForExitedDepositorWalletCanceled',
     type: 'event',
   },
   {
@@ -1120,12 +1447,12 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'INITIAL_SHARE_PRICE',
+    name: 'MAX_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
     outputs: [
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: '',
-        type: 'uint64',
+        type: 'uint256',
       },
     ],
     stateMutability: 'view',
@@ -1133,12 +1460,12 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'MAX_CARRY_FEE_MULTIPLIER',
+    name: 'MAX_MAXIMUM_VAULT_CONFIGURATIONS',
     outputs: [
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: '',
-        type: 'uint64',
+        type: 'uint256',
       },
     ],
     stateMutability: 'view',
@@ -1146,12 +1473,12 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'MAX_DEPOSIT_FEE_MULTIPLIER',
+    name: 'MIN_MANAGED_ACCOUNT_UPGRADE_BLOCK_TIMESTAMP_DELAY_IN_S',
     outputs: [
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: '',
-        type: 'uint64',
+        type: 'uint256',
       },
     ],
     stateMutability: 'view',
@@ -1159,124 +1486,7 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'MAX_MANAGEMENT_FEE_MULTIPLIER',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MAX_MANAGEMENT_FEE_PERIOD_IN_S',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MAX_MAXIMUM_NET_DEPOSITS',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MAX_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MAX_MINIMUM_WITHDRAWAL_QUANTITY',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MIN_MANAGEMENT_FEE_PERIOD_IN_S',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MIN_MAXIMUM_NET_DEPOSITS',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MIN_MINIMUM_UNAPPLIED_WITHDRAWAL_AGE_IN_S_TO_INITIATE_EXIT',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'MIN_MINIMUM_WITHDRAWAL_QUANTITY',
-    outputs: [
-      {
-        internalType: 'uint64',
-        name: '',
-        type: 'uint64',
-      },
-    ],
-    stateMutability: 'view',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'WORD_SIZE_IN_BYTES',
+    name: 'MIN_MAXIMUM_VAULT_CONFIGURATIONS',
     outputs: [
       {
         internalType: 'uint256',
@@ -1402,6 +1612,37 @@ const _abi = [
   {
     inputs: [
       {
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        internalType: 'bytes32',
+        name: 'withdrawalHash',
+        type: 'bytes32',
+      },
+    ],
+    name: 'cancelPendingWithdrawalForExitedDepositorWallet',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'custodian',
+    outputs: [
+      {
+        internalType: 'contract ICustodian',
+        name: '',
+        type: 'address',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
         internalType: 'uint64',
         name: 'depositIndex',
         type: 'uint64',
@@ -1428,13 +1669,69 @@ const _abi = [
       },
       {
         internalType: 'bytes',
-        name: 'payload',
+        name: 'managedAccountProviderPayload',
         type: 'bytes',
       },
     ],
     name: 'deposit',
     outputs: [],
     stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'domainSeparatorV4',
+    outputs: [
+      {
+        internalType: 'bytes32',
+        name: '',
+        type: 'bytes32',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'eip712Domain',
+    outputs: [
+      {
+        internalType: 'bytes1',
+        name: 'fields',
+        type: 'bytes1',
+      },
+      {
+        internalType: 'string',
+        name: 'name',
+        type: 'string',
+      },
+      {
+        internalType: 'string',
+        name: 'version',
+        type: 'string',
+      },
+      {
+        internalType: 'uint256',
+        name: 'chainId',
+        type: 'uint256',
+      },
+      {
+        internalType: 'address',
+        name: 'verifyingContract',
+        type: 'address',
+      },
+      {
+        internalType: 'bytes32',
+        name: 'salt',
+        type: 'bytes32',
+      },
+      {
+        internalType: 'uint256[]',
+        name: 'extensions',
+        type: 'uint256[]',
+      },
+    ],
+    stateMutability: 'view',
     type: 'function',
   },
   {
@@ -1448,19 +1745,6 @@ const _abi = [
     name: 'emitEventsForFrontOfDepositAndWithdrawalQueues',
     outputs: [],
     stateMutability: 'nonpayable',
-    type: 'function',
-  },
-  {
-    inputs: [],
-    name: 'exchange',
-    outputs: [
-      {
-        internalType: 'contract IExchange',
-        name: '',
-        type: 'address',
-      },
-    ],
-    stateMutability: 'view',
     type: 'function',
   },
   {
@@ -1492,19 +1776,6 @@ const _abi = [
       },
     ],
     name: 'initiateManagedAccountUpgrade',
-    outputs: [],
-    stateMutability: 'nonpayable',
-    type: 'function',
-  },
-  {
-    inputs: [
-      {
-        internalType: 'bytes',
-        name: 'payload',
-        type: 'bytes',
-      },
-    ],
-    name: 'intervalTick',
     outputs: [],
     stateMutability: 'nonpayable',
     type: 'function',
@@ -1616,6 +1887,21 @@ const _abi = [
           },
           {
             internalType: 'uint64',
+            name: 'initialDepositTimestampInS',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'maximumWithdrawalSharesAllowedInLimitWindow',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'pendingDepositQuantity',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
             name: 'sharesLockedForWithdrawal',
             type: 'uint64',
           },
@@ -1624,10 +1910,82 @@ const _abi = [
             name: 'totalShares',
             type: 'uint64',
           },
+          {
+            internalType: 'uint64',
+            name: 'withdrawalLimitWindowStartTimestampInS',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'withdrawalSharesUsedInLimitWindow',
+            type: 'uint64',
+          },
         ],
         internalType:
           'struct ProfitShareVaultProvider_v1.VaultBalanceForWallet',
         name: '',
+        type: 'tuple',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        internalType: 'address',
+        name: 'depositorWallet',
+        type: 'address',
+      },
+    ],
+    name: 'loadVaultBalanceForWalletSummary',
+    outputs: [
+      {
+        components: [
+          {
+            internalType: 'uint64',
+            name: 'costBasis',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'initialDepositTimestampInS',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'pendingDepositQuantity',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'sharesAvailableToWithdraw',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'sharesLockedForWithdrawal',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'totalShares',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'withdrawalLimitWindowEndTimestampInS',
+            type: 'uint64',
+          },
+        ],
+        internalType:
+          'struct ProfitShareVaultProvider_v1.VaultBalanceForWalletSummary',
+        name: 'summary',
         type: 'tuple',
       },
     ],
@@ -1685,6 +2043,11 @@ const _abi = [
             internalType: 'bytes',
             name: 'payload',
             type: 'bytes',
+          },
+          {
+            internalType: 'uint64',
+            name: 'addedToQueueAtTimestampInS',
+            type: 'uint64',
           },
         ],
         internalType: 'struct VaultDepositQueue.Item',
@@ -1755,17 +2118,7 @@ const _abi = [
               },
               {
                 internalType: 'uint64',
-                name: 'depositFeeMultiplier',
-                type: 'uint64',
-              },
-              {
-                internalType: 'uint64',
                 name: 'managementFeeMultiplier',
-                type: 'uint64',
-              },
-              {
-                internalType: 'uint64',
-                name: 'managementFeePeriodInS',
                 type: 'uint64',
               },
               {
@@ -1775,7 +2128,17 @@ const _abi = [
               },
               {
                 internalType: 'uint64',
-                name: 'minimumUnappliedWithdrawalAgeInSToInitiateExit',
+                name: 'minimumUnappliedDepositOrWithdrawalAgeInSToInitiateExit',
+                type: 'uint64',
+              },
+              {
+                internalType: 'uint64',
+                name: 'withdrawalLimitPercentForDepositors',
+                type: 'uint64',
+              },
+              {
+                internalType: 'uint64',
+                name: 'withdrawalLimitPercentForVault',
                 type: 'uint64',
               },
             ],
@@ -1786,7 +2149,37 @@ const _abi = [
           },
           {
             internalType: 'uint64',
-            name: 'netDeposits',
+            name: 'exchangeCarryFeeMultiplier',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'exitedAccountValue',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'exitedAtTimestampInS',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'exitedPendingDepositQuantity',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'exitedTotalShares',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'depositorNetDeposits',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'depositorPendingDepositQuantity',
             type: 'uint64',
           },
           {
@@ -2017,12 +2410,12 @@ const _abi = [
   },
   {
     inputs: [],
-    name: 'minimumWithdrawalQuantity',
+    name: 'maximumVaultConfigurations',
     outputs: [
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: '',
-        type: 'uint64',
+        type: 'uint256',
       },
     ],
     stateMutability: 'view',
@@ -2153,6 +2546,24 @@ const _abi = [
   {
     inputs: [
       {
+        internalType: 'address',
+        name: 'managerWallet',
+        type: 'address',
+      },
+      {
+        internalType: 'uint64',
+        name: 'newExchangeCarryFeeMultiplier',
+        type: 'uint64',
+      },
+    ],
+    name: 'setExchangeCarryFeeMultiplier',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      {
         internalType: 'uint256',
         name: 'newManagedAccountUpgradeBlockTimestampDelayInS',
         type: 'uint256',
@@ -2166,12 +2577,12 @@ const _abi = [
   {
     inputs: [
       {
-        internalType: 'uint64',
-        name: 'newMinimumWithdrawalQuantity',
-        type: 'uint64',
+        internalType: 'uint256',
+        name: 'newMaximumVaultConfigurations',
+        type: 'uint256',
       },
     ],
-    name: 'setMinimumWithdrawalQuantity',
+    name: 'setMaximumVaultConfigurations',
     outputs: [],
     stateMutability: 'nonpayable',
     type: 'function',
@@ -2244,17 +2655,7 @@ const _abi = [
           },
           {
             internalType: 'uint64',
-            name: 'depositFeeMultiplier',
-            type: 'uint64',
-          },
-          {
-            internalType: 'uint64',
             name: 'managementFeeMultiplier',
-            type: 'uint64',
-          },
-          {
-            internalType: 'uint64',
-            name: 'managementFeePeriodInS',
             type: 'uint64',
           },
           {
@@ -2264,7 +2665,17 @@ const _abi = [
           },
           {
             internalType: 'uint64',
-            name: 'minimumUnappliedWithdrawalAgeInSToInitiateExit',
+            name: 'minimumUnappliedDepositOrWithdrawalAgeInSToInitiateExit',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'withdrawalLimitPercentForDepositors',
+            type: 'uint64',
+          },
+          {
+            internalType: 'uint64',
+            name: 'withdrawalLimitPercentForVault',
             type: 'uint64',
           },
         ],
@@ -2354,7 +2765,7 @@ const _abi = [
     ],
     name: 'withdrawByQuantity',
     outputs: [],
-    stateMutability: 'view',
+    stateMutability: 'pure',
     type: 'function',
   },
   {
@@ -2463,6 +2874,19 @@ const _abi = [
         internalType: 'address',
         name: '',
         type: 'address',
+      },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'withdrawalLimitWindowSizeInS',
+    outputs: [
+      {
+        internalType: 'uint64',
+        name: '',
+        type: 'uint64',
       },
     ],
     stateMutability: 'view',

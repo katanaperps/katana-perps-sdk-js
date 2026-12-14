@@ -1,8 +1,13 @@
 import type {
   DepositSource,
+  KatanaPerpsOrder,
   PayoutProgram,
+  RestRequestByMarketOptional,
   RestRequestByWallet,
-  RestRequestByWalletOptional,
+  RestRequestOrderTypeLimit,
+  RestRequestOrderTypeMarket,
+  RestRequestPagination,
+  RestRequestPaginationWithFromId,
 } from '#index';
 import type { RestRequestWithSignature } from '#types/utils';
 import type { KatanaPerpsDeposit } from './GetDeposits';
@@ -84,17 +89,15 @@ export interface RestRequestGetVaults {
 /**
  * @hidden
  */
-export interface KatanaPerpsVault {
-  type: VaultType;
+export interface KatanaPerpsVaultBase {
   /**
    * Address of the managed account provider contract
    */
   provider: string;
   /**
-   * Address of the state aggregator contract of the vault's provider
-   * instance; null for provider types without one
+   * Address of the state aggregator contract of the vault's provider instance
    */
-  stateAggregator: string | null;
+  stateAggregator: string;
   /**
    * Manager wallet address
    */
@@ -137,6 +140,22 @@ export interface KatanaPerpsVault {
    */
   managerXProfileImageUrl: string;
   /**
+   * Vault farm APY in decimal notation with 8 decimals.
+   * For example, `1.00%` is expressed as `0.01000000`.
+   */
+  apyFarm: string | null;
+  /**
+   * Vault TVL
+   */
+  tvl: string;
+}
+
+/**
+ * @hidden
+ */
+export interface KatanaPerpsFixedIncomeVault extends KatanaPerpsVaultBase {
+  type: 'fixedIncomeVaultV1';
+  /**
    * Total vault APY in decimal notation with 8 decimals.
    * For example, `1.00%` is expressed as `0.01000000`.
    */
@@ -147,19 +166,32 @@ export interface KatanaPerpsVault {
    */
   apyFixed: string;
   /**
-   * Vault farm APY in decimal notation with 8 decimals.
-   * For example, `1.00%` is expressed as `0.01000000`.
-   */
-  apyFarm: string | null;
-  /**
-   * Vault TVL
-   */
-  tvl: string;
-  /**
    * Total account value / depositor obligations
    */
   collateralization: string;
 }
+
+/**
+ * @hidden
+ */
+export interface KatanaPerpsProfitShareVault extends KatanaPerpsVaultBase {
+  type: 'profitShareVaultV1';
+  /**
+   * Current share price in quote terms.
+   */
+  sharePrice: string;
+  /**
+   * Total PnL for the vault since its first deposit in quote terms
+   */
+  pnl: string;
+}
+
+/**
+ * @hidden
+ */
+export type KatanaPerpsVault =
+  | KatanaPerpsFixedIncomeVault
+  | KatanaPerpsProfitShareVault;
 
 /**
  * @hidden
@@ -464,9 +496,9 @@ export interface RestResponseFarmPayout {
 /**
  * @hidden
  */
-export interface RestRequestGetTakerCompetitionV3ByName
-  extends RestRequestByWalletOptional {
+export interface RestRequestGetTakerCompetitionV3ByName {
   name: string;
+  wallet?: string;
 }
 
 /**
@@ -528,6 +560,15 @@ export interface KatanaPerpsTakerCompetitionV3MilestoneCompetition {
   walletCount: number;
   pnlRewardPool: string;
   pnlMaxWinners: number;
+  /**
+   * Metric used to order the PnL leaderboard and assign PnL prizes.
+   * - `pnlPercent` — rank by return % (default)
+   * - `pnl` — rank by absolute PnL
+   *
+   * Optional for compatibility with older API responses that omit this field
+   * (treat as `pnlPercent`).
+   */
+  pnlRankBy?: 'pnlPercent' | 'pnl';
   volumeRewardPool: string;
   totalVolume: string;
   qualifyingVolume: string;
@@ -658,9 +699,9 @@ export interface RestResponseAuthorizeTakerCompetitionV3Payout {
 /**
  * @hidden
  */
-export interface RestRequestGetKatanaPoints
-  extends RestRequestByWalletOptional {
+export interface RestRequestGetKatanaPoints {
   seasonId?: number;
+  wallet?: string;
 }
 
 /**
@@ -816,4 +857,169 @@ export interface BuilderRewardDailyFeesRow {
  */
 export interface RestResponseGetBuilderRewardsDailyFees {
   dailyFees: BuilderRewardDailyFeesRow[];
+}
+
+/*
+ * Fills
+ */
+
+/**
+ * @see related {@link RestRequestGetFills}
+ * @see response {@link RestResponseGetFills}
+ *
+ * @hidden
+ */
+export interface RestRequestGetInternalFills
+  extends Omit<RestRequestGetFills, 'nonce'> {
+  /**
+   * Base-quote pairs e.g. `['ETH-USD', 'BTC-USD']`. Ignored if `market` is
+   * provided.
+   */
+  markets?: string[];
+  /**
+   * Public ID or `client:`-prefixed client order ID of the maker or taker
+   * order. If present, only fills that involve the order as the maker or taker
+   * are returned.
+   */
+  orderId?: string;
+  /**
+   * Paginate by order executions instead of individual fills
+   */
+  paginateByExecutions?: boolean;
+}
+
+/*
+ * TWAP orders
+ */
+
+/**
+ * @hidden
+ */
+export type RestRequestTwapOrder =
+  | RestRequestOrderTypeLimit
+  | RestRequestOrderTypeMarket;
+
+/**
+ * @hidden
+ */
+export interface TwapSchedule {
+  /**
+   * In seconds
+   */
+  duration: number;
+  /**
+   * In seconds, must be a divisor of the duration
+   */
+  frequency: number;
+  /**
+   * If an execution is attempted while a market is closed, the TWAP strategy/
+   * order gets canceled.
+   */
+  cancelWhenMarketClosed?: boolean;
+  /**
+   * Don't spread the unfilled quantity over the remaining executions.
+   *
+   * A TWAP order's total quantity may not be divisible by the fixed execution
+   * quantity (due to integer precision limitations and step size adjustments),
+   * in which case it has an unfilled remainder left when it ends. The TWAP
+   * strategy is then canceled with status "filled".
+   */
+  executeFixedQuantity?: boolean;
+  /**
+   * Randomize execution quantities by up to +/-20%
+   */
+  randomizeExecutionQuantity?: boolean;
+}
+
+/**
+ * @hidden
+ */
+export type KatanaPerpsTwapOrderStatus =
+  | 'creating'
+  | 'running'
+  | 'filled'
+  | 'canceled'
+  | 'expired';
+
+/**
+ * @hidden
+ */
+export type KatanaPerpsTwapOrder = Pick<
+  KatanaPerpsOrder,
+  | 'market'
+  | 'orderId'
+  | 'clientOrderId'
+  | 'wallet'
+  | 'type'
+  | 'side'
+  | 'originalQuantity'
+  | 'executedQuantity'
+  | 'cumulativeQuoteQuantity'
+  | 'avgExecutionPrice'
+  | 'price'
+  | 'reduceOnly'
+> & {
+  status: KatanaPerpsTwapOrderStatus;
+  /**
+   * In seconds
+   */
+  duration: number;
+  /**
+   * In seconds
+   */
+  frequency: number;
+  /**
+   * Timestamp in ms
+   */
+  startsAt: number;
+  cancelWhenMarketClosed: boolean;
+  executeFixedQuantity: boolean;
+  randomizeExecutionQuantity: boolean;
+  lastExecutionError?: string;
+  cancellationReason?:
+    | 'ExecutionDidNotCrossSpread'
+    | 'ExecutionError'
+    | 'Expired'
+    | 'Filled'
+    | 'UserAction'
+    | string;
+};
+
+/**
+ * @hidden
+ */
+export interface RestRequestGetTwapOrders
+  extends RestRequestByMarketOptional,
+    RestRequestPaginationWithFromId {
+  wallet: string;
+}
+
+/**
+ * @hidden
+ */
+export interface RestRequestGetTwapOrderExecutionLog
+  extends RestRequestPagination {
+  wallet: string;
+  orderId: string;
+}
+
+/**
+ * @hidden
+ */
+export interface KatanaPerpsTwapOrderExecutionLogEntry {
+  tick: number;
+  /**
+   * Timestamp in ms
+   */
+  executionTimestamp: number;
+  executionQuantity: string;
+  filledBaseQuantityBeforeExecution: string;
+  filledQuoteQuantityBeforeExecution: string;
+  filledBaseQuantityAfterExecution?: string;
+  filledQuoteQuantityAfterExecution?: string;
+  fillIds: string[];
+  /**
+   * Name of the trading engine's order placement error code
+   */
+  executionError?: string;
 }
