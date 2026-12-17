@@ -1,5 +1,5 @@
 import type { MessageEventType } from '#types/enums/index';
-import type { CandleInterval } from '#types/enums/request';
+import type { CandleInterval, CandlePriceType } from '#types/enums/request';
 import type { KatanaPerpsCandle } from '#types/rest/endpoints/GetCandles';
 import type { KatanaPerpsSubscriptionEventBase } from '#types/webSocket/base';
 
@@ -31,6 +31,7 @@ export interface KatanaPerpsCandleEvent
  *   - {@link KatanaPerpsCandleEventData.market market},
  *     {@link KatanaPerpsCandleEventData.time time},
  *     {@link KatanaPerpsCandleEventData.interval interval},
+ *     {@link KatanaPerpsCandleEventData.priceType priceType},
  *     {@link KatanaPerpsCandleEventData.end end},
  *     {@link KatanaPerpsCandleEventData.trades trades}
  *
@@ -56,6 +57,12 @@ export interface KatanaPerpsCandleEventData extends KatanaPerpsCandle {
    * @see enum {@link CandleInterval}
    */
   interval: CandleInterval;
+  /**
+   * Price the candle is built from, as requested in the subscription
+   *
+   * @see enum {@link CandlePriceType}
+   */
+  priceType: CandlePriceType;
   /**
    * Timestamp of the end of the {@link interval}
    */
@@ -92,6 +99,10 @@ export interface WebSocketResponseCandleShort {
    * @see inflated {@link KatanaPerpsCandleEventData.interval}
    */
   i: KatanaPerpsCandleEventData['interval'];
+  /**
+   * @see inflated {@link KatanaPerpsCandleEventData.priceType}
+   */
+  p: KatanaPerpsCandleEventData['priceType'];
   /**
    * @see inflated {@link KatanaPerpsCandleEventData.start}
    */
