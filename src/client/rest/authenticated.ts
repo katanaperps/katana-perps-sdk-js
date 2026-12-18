@@ -1986,6 +1986,46 @@ export class RestAuthenticatedClient {
     },
 
     /*
+     * Iceberg orders
+     */
+
+    createIcebergOrder: async (
+      params: katanaPerps.RestRequestIcebergOrder,
+      iceberg: katanaPerps.IcebergOrderParameters,
+      signer: katanaPerps.SignTypedData | undefined = this.#signer,
+    ) => {
+      ensureSigner(signer);
+
+      const { chainId, exchangeContractAddress } =
+        await this.getContractAndChainId();
+
+      return this.post<katanaPerps.KatanaPerpsIcebergOrder>(
+        '/internal/orders/iceberg',
+        {
+          parameters: params,
+          signature: await signer(
+            ...getOrderSignatureTypedData(
+              params,
+              exchangeContractAddress,
+              chainId,
+              this.#config.sandbox,
+            ),
+          ),
+          iceberg,
+        },
+      );
+    },
+
+    getIcebergOrders: async (
+      params: katanaPerps.RestRequestGetIcebergOrders,
+    ) => {
+      return this.get<katanaPerps.KatanaPerpsIcebergOrder[]>(
+        '/internal/orders/iceberg',
+        params,
+      );
+    },
+
+    /*
      * TWAP strategies/orders
      */
 
