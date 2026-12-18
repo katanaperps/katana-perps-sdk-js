@@ -22,6 +22,7 @@ export type KatanaPerpsSubscriptionEvent =
   | ResponseTypes.KatanaPerpsWithdrawalEvent
   | ResponseTypes.KatanaPerpsPositionEvent
   | ResponseTypes.KatanaPerpsFundingPaymentEvent
+  | ResponseTypes.KatanaPerpsIcebergOrderEvent
   | ResponseTypes.KatanaPerpsTwapOrderEvent
   | ResponseTypes.KatanaPerpsWebClientEvent;
 
@@ -42,6 +43,7 @@ export type WebSocketResponseSubscriptionMessageShort =
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortWithdrawals
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortPositions
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortFundingPayments
+  | ResponseTypes.WebSocketResponseSubscriptionMessageShortIcebergOrders
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortTwapOrders
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortWebClient;
 
@@ -500,6 +502,31 @@ export interface KatanaPerpsSubscribePositions
 }
 
 /**
+ * Provides real-time iceberg order updates for a wallet.
+ *
+ * ---
+ * **Subscription Parameters**
+ *
+ * > - **Subscription:**       {@link SubscriptionNameAuthenticated.icebergOrders icebergOrders}
+ * > - **Authentication:**     **Authenticated**
+ * > - **Update Speed:**       Real-time
+ * >   - updates on iceberg order slices being added to the books, replenished,
+ * >     executed and filled, and on cancellation and fill of the order
+ * > - **Request Parameters:** None
+ * ---
+ *
+ * @category WebSocket - Subscribe
+ * @internal
+ */
+export interface KatanaPerpsSubscribeIcebergOrders
+  extends KatanaPerpsSubscribeAuthenticatedBase {
+  /**
+   * @inheritDoc
+   */
+  name: typeof SubscriptionNameAuthenticated.icebergOrders;
+}
+
+/**
  * Provides real-time TWAP order updates for a wallet.
  *
  * ---
@@ -574,6 +601,7 @@ export type KatanaPerpsSubscribeTypeAuthenticated =
   | KatanaPerpsSubscribeWithdrawals
   | KatanaPerpsSubscribePositions
   | KatanaPerpsSubscribeFundingPayments
+  | KatanaPerpsSubscribeIcebergOrders
   | KatanaPerpsSubscribeTwapOrders
   | KatanaPerpsSubscribeWebClient;
 
