@@ -1023,3 +1023,117 @@ export interface KatanaPerpsTwapOrderExecutionLogEntry {
    */
   executionError?: string;
 }
+
+/*
+ * Iceberg orders
+ */
+
+/**
+ * @hidden
+ */
+export const IcebergPriceMode = Object.freeze({
+  /**
+   * Slices are priced at the order's fixed limit price
+   */
+  limit: 'limit',
+  /**
+   * Slices join the best bid (buy) or ask (sell)
+   */
+  bbo: 'bbo',
+  /**
+   * Slices are priced at a quote distance from the best bid (buy) or ask
+   * (sell), away from the spread
+   */
+  distanceFromBboInQuote: 'distanceFromBboInQuote',
+  /**
+   * Slices are priced at a percentage distance from the best bid (buy) or ask
+   * (sell), away from the spread
+   */
+  distanceFromBboInPercent: 'distanceFromBboInPercent',
+  /**
+   * Slices are priced at the best ask (buy) or bid (sell), i.e. they cross the
+   * spread, and the remainder of a slice is added to the books
+   */
+  oppositeSideBbo: 'oppositeSideBbo',
+} as const);
+
+/**
+ * @hidden
+ */
+export type IcebergPriceMode =
+  (typeof IcebergPriceMode)[keyof typeof IcebergPriceMode];
+
+/**
+ * @hidden
+ */
+export interface IcebergOrderParameters {
+  priceMode: IcebergPriceMode;
+  /**
+   * Required by the distance price modes: a quote amount for
+   * `distanceFromBboInQuote`, or a decimal fraction (e.g. `0.01` for 1%) for
+   * `distanceFromBboInPercent`
+   */
+  priceDistance?: string;
+  /**
+   * In base terms
+   */
+  quantityPerSlice: string;
+}
+
+/**
+ * Iceberg orders are limit orders
+ *
+ * @hidden
+ */
+export type RestRequestIcebergOrder = RestRequestOrderTypeLimit;
+
+/**
+ * @hidden
+ */
+export type KatanaPerpsIcebergOrderStatus = 'active' | 'filled' | 'canceled';
+
+/**
+ * @hidden
+ */
+export type KatanaPerpsIcebergOrder = Pick<
+  KatanaPerpsOrder,
+  | 'market'
+  | 'orderId'
+  | 'clientOrderId'
+  | 'wallet'
+  | 'side'
+  | 'originalQuantity'
+  | 'executedQuantity'
+  | 'cumulativeQuoteQuantity'
+  | 'avgExecutionPrice'
+  | 'price'
+  | 'reduceOnly'
+  | 'timeInForce'
+> &
+  IcebergOrderParameters & {
+    status: KatanaPerpsIcebergOrderStatus;
+    /**
+     * Timestamp in ms
+     */
+    time: number;
+    /**
+     * Price of the current slice; present only for active orders
+     */
+    slicePrice?: string;
+    cancellationReason?:
+      | 'Expired'
+      | 'OrderBookIsEmpty'
+      | 'PriceDistanceTooLarge'
+      | 'SlicePriceExceedsLimitPrice'
+      | 'UserAction'
+      | string;
+  };
+
+/**
+ * @hidden
+ */
+export interface RestRequestGetIcebergOrders
+  extends RestRequestByMarketOptional,
+    RestRequestPaginationWithFromId {
+  wallet: string;
+}

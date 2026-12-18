@@ -392,6 +392,35 @@ export type MessageEventType =
 /**
  * @internal
  */
+export const IcebergOrderEventType = {
+  /**
+   * A slice of an iceberg order has been added to the books
+   */
+  added: 'added',
+  /**
+   * The next slice of an iceberg order has been priced and sized; it is
+   * placed as a taker order and/or added to the books next.
+   */
+  replenished: 'replenished',
+  /**
+   * An iceberg order has been partially or fully filled
+   */
+  execution: 'execution',
+  /**
+   * The slice of an iceberg order has been filled entirely; the order is
+   * replenished (or canceled if replenishment fails) next.
+   */
+  sliceFilled: 'sliceFilled',
+  canceled: 'canceled',
+  filled: 'filled',
+} as const;
+
+export type IcebergOrderEventType =
+  (typeof IcebergOrderEventType)[keyof typeof IcebergOrderEventType];
+
+/**
+ * @internal
+ */
 export const TwapOrderEventType = {
   added: 'added',
   /**
