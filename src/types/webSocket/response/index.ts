@@ -1,6 +1,7 @@
 export * from './candles.js';
 export * from './deposits.js';
 export * from './fundingPayments.js';
+export * from './icebergOrders.js';
 export * from './liquidations.js';
 export * from './orderbook.js';
 export * from './ordersFill.js';

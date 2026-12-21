@@ -2,6 +2,7 @@ import { UnreachableCaseError } from '#utils';
 
 import {
   FillType,
+  IcebergOrderEventType,
   MessageEventType,
   TwapOrderEventType,
 } from '#types/enums/response';
@@ -256,6 +257,61 @@ const transformFundingPaymentsMessage = (
     time: short.t,
   });
 
+const transformIcebergOrderFields = (
+  short:
+    | katanaPerps.WebSocketResponseIcebergOrderShortAdded
+    | katanaPerps.WebSocketResponseIcebergOrderShortReplenished
+    | katanaPerps.WebSocketResponseIcebergOrderShortExecution,
+) => ({
+  clientOrderId: short.c,
+  side: short.s,
+  originalQuantity: short.q,
+  executedQuantity: short.z,
+  cumulativeQuoteQuantity: short.Z,
+  avgExecutionPrice: short.v,
+  price: short.p,
+  reduceOnly: short.r,
+  timeInForce: short.f,
+  priceMode: short.M,
+  priceDistance: short.D,
+  quantityPerSlice: short.Q,
+  slicePrice: short.S,
+});
+
+const transformIcebergOrdersMessage = (
+  short: katanaPerps.WebSocketResponseIcebergOrderShort,
+): katanaPerps.KatanaPerpsIcebergOrderEventData => {
+  const base = {
+    wallet: short.w,
+    market: short.m,
+    orderId: short.i,
+    time: short.t,
+  };
+  switch (short.e) {
+    case IcebergOrderEventType.added:
+    case IcebergOrderEventType.replenished:
+      return removeUndefinedFromObj({
+        event: short.e,
+        ...base,
+        ...transformIcebergOrderFields(short),
+      });
+    case IcebergOrderEventType.execution:
+      return removeUndefinedFromObj({
+        event: short.e,
+        ...base,
+        ...transformIcebergOrderFields(short),
+        fills: short.F.map(transformOrderFill),
+      });
+    case IcebergOrderEventType.canceled:
+      return { event: short.e, ...base, cancellationReason: short.R };
+    case IcebergOrderEventType.filled:
+    case IcebergOrderEventType.sliceFilled:
+      return { event: short.e, ...base };
+    default:
+      throw new UnreachableCaseError(short, 'transformIcebergOrdersMessage');
+  }
+};
+
 const transformTwapOrderFields = (
   short:
     | katanaPerps.WebSocketResponseTwapOrderShortAdded
@@ -345,6 +401,8 @@ export const transformWebsocketShortResponseMessage = (
         ...message,
         data: transformFundingPaymentsMessage(message.data),
       };
+    case MessageEventType.icebergOrders:
+      return { ...message, data: transformIcebergOrdersMessage(message.data) };
     case MessageEventType.twapOrders:
       return { ...message, data: transformTwapOrdersMessage(message.data) };
     // due to their dynamic and internal nature, webclient events

@@ -789,6 +789,16 @@ export const SubscriptionNameAuthenticated = {
   /**
    * **Subscription Update Events:**
    *
+   * - Receives {@link _types.KatanaPerpsIcebergOrderEvent KatanaPerpsIcebergOrderEvent} WebSocket updates via
+   *   the {@link _types.WebSocketClient.onMessage WebSocketClient.onMessage} handler.
+   * - `event.data` will match {@link _types.KatanaPerpsIcebergOrderEventData KatanaPerpsIcebergOrderEventData}
+   *
+   * @internal
+   */
+  icebergOrders: 'icebergOrders',
+  /**
+   * **Subscription Update Events:**
+   *
    * - Receives {@link _types.KatanaPerpsOrderEvent KatanaPerpsOrderEvent} WebSocket updates via
    *   the {@link _types.WebSocketClient.onMessage WebSocketClient.onMessage} handler.
    * - `event.data` will match {@link _types.KatanaPerpsOrderEventData KatanaPerpsOrderEventData}
