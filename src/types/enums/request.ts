@@ -65,6 +65,57 @@ export type CandleInterval =
   (typeof CandleInterval)[keyof typeof CandleInterval];
 
 /**
+ * Can be used to provide the {@link _types.RestRequestGetCandles.priceType priceType}
+ * parameter in a get candles request or a {@link _types.KatanaPerpsSubscribeCandles candles}
+ * subscription.
+ *
+ * @example
+ * ```typescript
+ * import {
+ *   CandleInterval,
+ *   CandlePriceType,
+ *   RestPublicClient,
+ * } from '@katanaperps/katana-perps-sdk';
+ *
+ * const publicClient = new RestPublicClient();
+ *
+ * const candles = await publicClient.getCandles({
+ *  interval: CandleInterval.ONE_MINUTE,
+ *  market: 'ETH-USD',
+ *  priceType: CandlePriceType.index,
+ * })
+ * ```
+ *
+ * <br />
+ *
+ * ---
+ *
+ * @see client  {@link _types.RestPublicClient.getCandles RestPublicClient.getCandles}
+ * @see request {@link _types.RestRequestGetCandles RestRequestGetCandles}
+ * @see related {@link _types.KatanaPerpsSubscribeCandles KatanaPerpsSubscribeCandles}
+ *
+ * @category Enums - Request Parameters
+ * @category KatanaPerps - Get Candles
+ * @enum
+ */
+export const CandlePriceType = Object.freeze({
+  /**
+   * - Candles built from trades. This is the default.
+   */
+  last: 'last',
+  /**
+   * - Candles built from the market's index price, so intervals without trades still have a
+   *   candle. Volume, trade count and sequence still come from trades.
+   * - Only the most recent 30 days are available, and intervals without an index price, such
+   *   as while a market's trading session is closed, have no candle.
+   */
+  index: 'index',
+} as const);
+
+export type CandlePriceType =
+  (typeof CandlePriceType)[keyof typeof CandlePriceType];
+
+/**
  * Time in force policies specify the behavior of a {@link _types.KatanaPerpsOrder limit order} upon execution.
  *
  * @see docs    [Katana Perps API Documentation: Time in Force Explained](https://api-docs-v1-perps.katana.network/#time-in-force)
@@ -865,6 +916,8 @@ export const SubscriptionNamePublic = Object.freeze({
    *
    * - Requires a `markets` array to subscribe to.
    * - Requires a {@link _types.CandleInterval CandleInterval} property
+   * - Optionally takes a {@link _types.CandlePriceType CandlePriceType} `priceType` property,
+   *   `last` by default
    *
    * **Subscription Update Events:**
    *

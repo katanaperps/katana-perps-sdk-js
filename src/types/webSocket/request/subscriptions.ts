@@ -1,5 +1,6 @@
 import type {
   CandleInterval,
+  CandlePriceType,
   SubscriptionNameAuthenticated,
   SubscriptionNamePublic,
   MessageEventType,
@@ -138,6 +139,14 @@ interface KatanaPerpsSubscribeBase {
    * @see enum {@link CandleInterval}
    */
   interval?: CandleInterval;
+  /**
+   * Price the candles are built from, `last` (trades) by default
+   *
+   * - Only applicable for {@link SubscriptionNamePublic.candles candles} subscription
+   *
+   * @see enum {@link CandlePriceType}
+   */
+  priceType?: CandlePriceType;
 }
 
 /**
@@ -160,6 +169,7 @@ export interface KatanaPerpsSubscribeAuthenticatedBase
   name: SubscriptionNameAuthenticated;
   markets?: undefined;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -188,6 +198,10 @@ export interface KatanaPerpsSubscribePublicBase
    * @inheritDoc
    */
   interval?: CandleInterval;
+  /**
+   * @inheritDoc
+   */
+  priceType?: CandlePriceType;
 }
 
 /**
@@ -215,6 +229,7 @@ export interface KatanaPerpsSubscribeTickers
    */
   name: typeof SubscriptionNamePublic.tickers;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -229,6 +244,8 @@ export interface KatanaPerpsSubscribeTickers
  * > - **Required Parameters:**
  *   {@link KatanaPerpsSubscribePublicBase.markets markets},
  *   {@link CandleInterval interval}
+ * > - **Optional Parameters:**
+ *   {@link CandlePriceType priceType}
  * ---
  *
  * @see docs [Candles Subscription API Documentation](https://api-docs-v1-perps.katana.network/#candles)
@@ -246,6 +263,10 @@ export interface KatanaPerpsSubscribeCandles
    * @inheritDoc
    */
   interval: CandleInterval;
+  /**
+   * @inheritDoc
+   */
+  priceType?: CandlePriceType;
 }
 
 /**
@@ -279,6 +300,7 @@ export interface KatanaPerpsSubscribeTrades
    */
   name: typeof SubscriptionNamePublic.trades;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -307,6 +329,7 @@ export interface KatanaPerpsSubscribeLiquidations
    */
   name: typeof SubscriptionNamePublic.liquidations;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -341,6 +364,7 @@ export interface KatanaPerpsSubscribeOrderBookLevel1
    */
   name: typeof SubscriptionNamePublic.l1orderbook;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -375,6 +399,7 @@ export interface KatanaPerpsSubscribeOrderBookLevel2
    */
   name: typeof SubscriptionNamePublic.l2orderbook;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**

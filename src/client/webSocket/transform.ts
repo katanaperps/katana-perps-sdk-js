@@ -78,6 +78,7 @@ const transformCandlesMessage = (
     market: short.m,
     time: short.t,
     interval: short.i,
+    priceType: short.p,
     start: short.s,
     end: short.e,
     open: short.o,
