@@ -1,5 +1,6 @@
 import type {
   CandleInterval,
+  CandlePriceType,
   SubscriptionNameAuthenticated,
   SubscriptionNamePublic,
   MessageEventType,
@@ -22,6 +23,7 @@ export type KatanaPerpsSubscriptionEvent =
   | ResponseTypes.KatanaPerpsWithdrawalEvent
   | ResponseTypes.KatanaPerpsPositionEvent
   | ResponseTypes.KatanaPerpsFundingPaymentEvent
+  | ResponseTypes.KatanaPerpsIcebergOrderEvent
   | ResponseTypes.KatanaPerpsTwapOrderEvent
   | ResponseTypes.KatanaPerpsWebClientEvent;
 
@@ -42,6 +44,7 @@ export type WebSocketResponseSubscriptionMessageShort =
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortWithdrawals
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortPositions
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortFundingPayments
+  | ResponseTypes.WebSocketResponseSubscriptionMessageShortIcebergOrders
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortTwapOrders
   | ResponseTypes.WebSocketResponseSubscriptionMessageShortWebClient;
 
@@ -136,6 +139,14 @@ interface KatanaPerpsSubscribeBase {
    * @see enum {@link CandleInterval}
    */
   interval?: CandleInterval;
+  /**
+   * Price the candles are built from, `last` (trades) by default
+   *
+   * - Only applicable for {@link SubscriptionNamePublic.candles candles} subscription
+   *
+   * @see enum {@link CandlePriceType}
+   */
+  priceType?: CandlePriceType;
 }
 
 /**
@@ -158,6 +169,7 @@ export interface KatanaPerpsSubscribeAuthenticatedBase
   name: SubscriptionNameAuthenticated;
   markets?: undefined;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -186,6 +198,10 @@ export interface KatanaPerpsSubscribePublicBase
    * @inheritDoc
    */
   interval?: CandleInterval;
+  /**
+   * @inheritDoc
+   */
+  priceType?: CandlePriceType;
 }
 
 /**
@@ -213,6 +229,7 @@ export interface KatanaPerpsSubscribeTickers
    */
   name: typeof SubscriptionNamePublic.tickers;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -227,6 +244,8 @@ export interface KatanaPerpsSubscribeTickers
  * > - **Required Parameters:**
  *   {@link KatanaPerpsSubscribePublicBase.markets markets},
  *   {@link CandleInterval interval}
+ * > - **Optional Parameters:**
+ *   {@link CandlePriceType priceType}
  * ---
  *
  * @see docs [Candles Subscription API Documentation](https://api-docs-v1-perps.katana.network/#candles)
@@ -244,6 +263,10 @@ export interface KatanaPerpsSubscribeCandles
    * @inheritDoc
    */
   interval: CandleInterval;
+  /**
+   * @inheritDoc
+   */
+  priceType?: CandlePriceType;
 }
 
 /**
@@ -277,6 +300,7 @@ export interface KatanaPerpsSubscribeTrades
    */
   name: typeof SubscriptionNamePublic.trades;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -305,6 +329,7 @@ export interface KatanaPerpsSubscribeLiquidations
    */
   name: typeof SubscriptionNamePublic.liquidations;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -339,6 +364,7 @@ export interface KatanaPerpsSubscribeOrderBookLevel1
    */
   name: typeof SubscriptionNamePublic.l1orderbook;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -373,6 +399,7 @@ export interface KatanaPerpsSubscribeOrderBookLevel2
    */
   name: typeof SubscriptionNamePublic.l2orderbook;
   interval?: undefined;
+  priceType?: undefined;
 }
 
 /**
@@ -500,6 +527,31 @@ export interface KatanaPerpsSubscribePositions
 }
 
 /**
+ * Provides real-time iceberg order updates for a wallet.
+ *
+ * ---
+ * **Subscription Parameters**
+ *
+ * > - **Subscription:**       {@link SubscriptionNameAuthenticated.icebergOrders icebergOrders}
+ * > - **Authentication:**     **Authenticated**
+ * > - **Update Speed:**       Real-time
+ * >   - updates on iceberg order slices being added to the books, replenished,
+ * >     executed and filled, and on cancellation and fill of the order
+ * > - **Request Parameters:** None
+ * ---
+ *
+ * @category WebSocket - Subscribe
+ * @internal
+ */
+export interface KatanaPerpsSubscribeIcebergOrders
+  extends KatanaPerpsSubscribeAuthenticatedBase {
+  /**
+   * @inheritDoc
+   */
+  name: typeof SubscriptionNameAuthenticated.icebergOrders;
+}
+
+/**
  * Provides real-time TWAP order updates for a wallet.
  *
  * ---
@@ -574,6 +626,7 @@ export type KatanaPerpsSubscribeTypeAuthenticated =
   | KatanaPerpsSubscribeWithdrawals
   | KatanaPerpsSubscribePositions
   | KatanaPerpsSubscribeFundingPayments
+  | KatanaPerpsSubscribeIcebergOrders
   | KatanaPerpsSubscribeTwapOrders
   | KatanaPerpsSubscribeWebClient;
 

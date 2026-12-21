@@ -20,7 +20,7 @@ export interface RestRequestGetCandles
   /**
    * Time interval for data
    *
-   * - Use the {@link katanaperps.CandleInterval CandleInterval} enum to get auto completion
+   * - Use the {@link katanaPerps.CandleInterval CandleInterval} enum to get auto completion
    *   and inline documentation on the enumerations.
    *
    * @example
@@ -39,9 +39,20 @@ export interface RestRequestGetCandles
    *
    * ---
    *
-   * @see enum {@link katanaperps.CandleInterval CandleInterval}
+   * @see enum {@link katanaPerps.CandleInterval CandleInterval}
    */
   interval: katanaPerps.CandleInterval;
+  /**
+   * Price the candles are built from
+   *
+   * - `last` candles are built from trades.
+   * - `index` candles are built from the market's index price and cover only the most recent
+   *   30 days. Their volume, trade count and sequence still come from trades.
+   *
+   * @see enum {@link katanaPerps.CandlePriceType CandlePriceType}
+   * @defaultValue 'last'
+   */
+  priceType?: katanaPerps.CandlePriceType;
   /**
    * - Max results to return from 1-1000.
    *
@@ -61,6 +72,8 @@ export interface RestRequestGetCandles
  * Candle (OHLCV) data points aggregated by time interval
  *
  * - Candles only include values from `fills`, not `liquidations` or `ADLs`.
+ * - Index candles ({@link RestRequestGetCandles.priceType priceType} `index`) take their open,
+ *   high, low and close from the index price instead of fills.
  *
  * @see request {@link RestRequestGetCandles}
  * @see response {@link RestResponseGetCandles}
@@ -74,19 +87,23 @@ export interface KatanaPerpsCandle {
    */
   start: number;
   /**
-   * Price of the first trade in the interval in quote terms
+   * Price of the first trade in the interval in quote terms, or the first index price for
+   * index candles
    */
   open: string;
   /**
-   * Price of the traded price in the interval in quote terms
+   * Highest traded price in the interval in quote terms, or the highest index price for
+   * index candles
    */
   high: string;
   /**
-   * Price of the traded price in the interval in quote terms
+   * Lowest traded price in the interval in quote terms, or the lowest index price for
+   * index candles
    */
   low: string;
   /**
-   * Price of the last trade in the interval in quote terms
+   * Price of the last trade in the interval in quote terms, or the last index price for
+   * index candles
    */
   close: string;
   /**
@@ -103,6 +120,7 @@ export interface KatanaPerpsCandle {
   trades: number | null;
   /**
    * Fill sequence number of the last trade in the interval, `null` for some historical chart data
+   * and for index candles in an interval without trades
    */
   sequence: number | null;
 }
