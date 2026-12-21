@@ -2354,6 +2354,19 @@ export class RestAuthenticatedClient {
         },
       );
     },
+
+    /**
+     * `GET /v1/internal/walletSession`
+     *
+     * @see response {@link katanaperps.RestResponseGetWalletSession}
+     *
+     * @internal
+     */
+    getWalletSession: async () => {
+      return this.get<katanaPerps.RestResponseGetWalletSession>(
+        '/internal/walletSession',
+      );
+    },
   } as const);
 
   // Internal methods exposed for advanced usage

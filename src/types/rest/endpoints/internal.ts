@@ -1137,3 +1137,13 @@ export interface RestRequestGetIcebergOrders
     RestRequestPaginationWithFromId {
   wallet: string;
 }
+
+/**
+ * Wallets proven by the `walletAuthToken` cookie.
+ * The most recently associated address is last.
+ *
+ * @hidden
+ */
+export interface RestResponseGetWalletSession {
+  wallets: string[];
+}
