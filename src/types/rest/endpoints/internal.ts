@@ -1075,6 +1075,12 @@ export interface IcebergOrderParameters {
    */
   priceDistance?: string;
   /**
+   * If the price of the next slice would exceed the order's limit price, the
+   * order is paused instead of canceled. A paused order resumes when a trade
+   * occurs at or within its limit price. Defaults to `false`.
+   */
+  pauseIfLimitPriceExceeded?: boolean;
+  /**
    * In base terms
    */
   quantityPerSlice: string;
@@ -1090,7 +1096,11 @@ export type RestRequestIcebergOrder = RestRequestOrderTypeLimit;
 /**
  * @hidden
  */
-export type KatanaPerpsIcebergOrderStatus = 'active' | 'filled' | 'canceled';
+export type KatanaPerpsIcebergOrderStatus =
+  | 'active'
+  | 'paused'
+  | 'filled'
+  | 'canceled';
 
 /**
  * @hidden
@@ -1110,7 +1120,8 @@ export type KatanaPerpsIcebergOrder = Pick<
   | 'reduceOnly'
   | 'timeInForce'
 > &
-  IcebergOrderParameters & {
+  IcebergOrderParameters &
+  Required<Pick<IcebergOrderParameters, 'pauseIfLimitPriceExceeded'>> & {
     status: KatanaPerpsIcebergOrderStatus;
     /**
      * Timestamp in ms

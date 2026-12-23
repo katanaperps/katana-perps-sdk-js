@@ -261,7 +261,8 @@ const transformIcebergOrderFields = (
   short:
     | katanaPerps.WebSocketResponseIcebergOrderShortAdded
     | katanaPerps.WebSocketResponseIcebergOrderShortReplenished
-    | katanaPerps.WebSocketResponseIcebergOrderShortExecution,
+    | katanaPerps.WebSocketResponseIcebergOrderShortExecution
+    | katanaPerps.WebSocketResponseIcebergOrderShortPaused,
 ) => ({
   clientOrderId: short.c,
   side: short.s,
@@ -274,8 +275,8 @@ const transformIcebergOrderFields = (
   timeInForce: short.f,
   priceMode: short.M,
   priceDistance: short.D,
+  pauseIfLimitPriceExceeded: short.P,
   quantityPerSlice: short.Q,
-  slicePrice: short.S,
 });
 
 const transformIcebergOrdersMessage = (
@@ -294,13 +295,21 @@ const transformIcebergOrdersMessage = (
         event: short.e,
         ...base,
         ...transformIcebergOrderFields(short),
+        slicePrice: short.S,
       });
     case IcebergOrderEventType.execution:
       return removeUndefinedFromObj({
         event: short.e,
         ...base,
         ...transformIcebergOrderFields(short),
+        slicePrice: short.S,
         fills: short.F.map(transformOrderFill),
+      });
+    case IcebergOrderEventType.paused:
+      return removeUndefinedFromObj({
+        event: short.e,
+        ...base,
+        ...transformIcebergOrderFields(short),
       });
     case IcebergOrderEventType.canceled:
       return { event: short.e, ...base, cancellationReason: short.R };
