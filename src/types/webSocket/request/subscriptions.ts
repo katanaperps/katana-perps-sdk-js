@@ -535,8 +535,8 @@ export interface KatanaPerpsSubscribePositions
  * > - **Subscription:**       {@link SubscriptionNameAuthenticated.icebergOrders icebergOrders}
  * > - **Authentication:**     **Authenticated**
  * > - **Update Speed:**       Real-time
- * >   - updates on iceberg order slices being added to the books, replenished,
- * >     executed and filled, and on cancellation and fill of the order
+ * >   - updates on iceberg orders (paused, canceled, filled) and iceberg order
+ * >     slices (added to the books, replenished, executed, filled)
  * > - **Request Parameters:** None
  * ---
  *

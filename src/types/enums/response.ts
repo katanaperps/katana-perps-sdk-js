@@ -411,6 +411,13 @@ export const IcebergOrderEventType = {
    * replenished (or canceled if replenishment fails) next.
    */
   sliceFilled: 'sliceFilled',
+  /**
+   * An iceberg order has been paused because the price of its next slice would
+   * exceed its limit price. It is resumed (replenished) when a trade occurs at
+   * or within its limit price.
+   * See {@link _types.IcebergOrderParameters.pauseIfLimitPriceExceeded}
+   */
+  paused: 'paused',
   canceled: 'canceled',
   filled: 'filled',
 } as const;

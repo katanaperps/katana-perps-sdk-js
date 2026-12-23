@@ -8,6 +8,7 @@ import type {
   KatanaPerpsOrderFillEventData,
   WebSocketResponseOrderFillShort,
 } from './ordersFill.js';
+import type { Expand } from '../../utils';
 
 /**
  * @category WebSocket - Message Types
@@ -41,27 +42,41 @@ type KatanaPerpsIcebergOrderEventDataOrderFields = Pick<
   | 'timeInForce'
   | 'priceMode'
   | 'priceDistance'
+  | 'pauseIfLimitPriceExceeded'
   | 'quantityPerSlice'
-> &
-  Required<Pick<KatanaPerpsIcebergOrder, 'slicePrice'>>;
+>;
+
+/**
+ * Only iceberg orders that are not paused have an "active" slice with a price.
+ */
+type KatanaPerpsIcebergOrderEventDataActiveOrderFields = Expand<
+  KatanaPerpsIcebergOrderEventDataOrderFields &
+    Required<Pick<KatanaPerpsIcebergOrder, 'slicePrice'>>
+>;
 
 export interface KatanaPerpsIcebergOrderEventDataAdded
   extends KatanaPerpsIcebergOrderEventDataBase,
-    KatanaPerpsIcebergOrderEventDataOrderFields {
+    KatanaPerpsIcebergOrderEventDataActiveOrderFields {
   event: typeof IcebergOrderEventType.added;
 }
 
 export interface KatanaPerpsIcebergOrderEventDataReplenished
   extends KatanaPerpsIcebergOrderEventDataBase,
-    KatanaPerpsIcebergOrderEventDataOrderFields {
+    KatanaPerpsIcebergOrderEventDataActiveOrderFields {
   event: typeof IcebergOrderEventType.replenished;
 }
 
 export interface KatanaPerpsIcebergOrderEventDataExecution
   extends KatanaPerpsIcebergOrderEventDataBase,
-    KatanaPerpsIcebergOrderEventDataOrderFields {
+    KatanaPerpsIcebergOrderEventDataActiveOrderFields {
   event: typeof IcebergOrderEventType.execution;
   fills: KatanaPerpsOrderFillEventData[];
+}
+
+export interface KatanaPerpsIcebergOrderEventDataPaused
+  extends KatanaPerpsIcebergOrderEventDataBase,
+    KatanaPerpsIcebergOrderEventDataOrderFields {
+  event: typeof IcebergOrderEventType.paused;
 }
 
 export interface KatanaPerpsIcebergOrderEventDataCanceled
@@ -92,6 +107,7 @@ export type KatanaPerpsIcebergOrderEventData =
   | KatanaPerpsIcebergOrderEventDataAdded
   | KatanaPerpsIcebergOrderEventDataReplenished
   | KatanaPerpsIcebergOrderEventDataExecution
+  | KatanaPerpsIcebergOrderEventDataPaused
   | KatanaPerpsIcebergOrderEventDataCanceled
   | KatanaPerpsIcebergOrderEventDataFilled
   | KatanaPerpsIcebergOrderEventDataSliceFilled;
@@ -180,35 +196,52 @@ interface WebSocketResponseIcebergOrderShortOrderFields {
    */
   D?: KatanaPerpsIcebergOrderEventDataOrderFields['priceDistance'];
   /**
+   * @see inflated {@link KatanaPerpsIcebergOrderEventDataAdded.pauseIfLimitPriceExceeded}
+   */
+  P: KatanaPerpsIcebergOrderEventDataOrderFields['pauseIfLimitPriceExceeded'];
+  /**
    * @see inflated {@link KatanaPerpsIcebergOrderEventDataAdded.quantityPerSlice}
    */
   Q: KatanaPerpsIcebergOrderEventDataOrderFields['quantityPerSlice'];
+}
+
+/**
+ * @internal
+ */
+interface WebSocketResponseIcebergOrderShortActiveOrderFields
+  extends WebSocketResponseIcebergOrderShortOrderFields {
   /**
    * @see inflated {@link KatanaPerpsIcebergOrderEventDataAdded.slicePrice}
    */
-  S: KatanaPerpsIcebergOrderEventDataOrderFields['slicePrice'];
+  S: KatanaPerpsIcebergOrderEventDataActiveOrderFields['slicePrice'];
 }
 
 export interface WebSocketResponseIcebergOrderShortAdded
   extends WebSocketResponseIcebergOrderShortBase,
-    WebSocketResponseIcebergOrderShortOrderFields {
+    WebSocketResponseIcebergOrderShortActiveOrderFields {
   e: typeof IcebergOrderEventType.added;
 }
 
 export interface WebSocketResponseIcebergOrderShortReplenished
   extends WebSocketResponseIcebergOrderShortBase,
-    WebSocketResponseIcebergOrderShortOrderFields {
+    WebSocketResponseIcebergOrderShortActiveOrderFields {
   e: typeof IcebergOrderEventType.replenished;
 }
 
 export interface WebSocketResponseIcebergOrderShortExecution
   extends WebSocketResponseIcebergOrderShortBase,
-    WebSocketResponseIcebergOrderShortOrderFields {
+    WebSocketResponseIcebergOrderShortActiveOrderFields {
   e: typeof IcebergOrderEventType.execution;
   /**
    * @see inflated {@link KatanaPerpsIcebergOrderEventDataExecution.fills}
    */
   F: WebSocketResponseOrderFillShort[];
+}
+
+export interface WebSocketResponseIcebergOrderShortPaused
+  extends WebSocketResponseIcebergOrderShortBase,
+    WebSocketResponseIcebergOrderShortOrderFields {
+  e: typeof IcebergOrderEventType.paused;
 }
 
 export interface WebSocketResponseIcebergOrderShortCanceled
@@ -237,6 +270,7 @@ export type WebSocketResponseIcebergOrderShort =
   | WebSocketResponseIcebergOrderShortAdded
   | WebSocketResponseIcebergOrderShortReplenished
   | WebSocketResponseIcebergOrderShortExecution
+  | WebSocketResponseIcebergOrderShortPaused
   | WebSocketResponseIcebergOrderShortCanceled
   | WebSocketResponseIcebergOrderShortFilled
   | WebSocketResponseIcebergOrderShortSliceFilled;
